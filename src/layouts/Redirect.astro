@@ -1,0 +1,20 @@
+---
+import type { Lang } from '../i18n/ui';
+import { langs, switchPath } from '../i18n/routes';
+interface Props { lang: Lang; destination: string; }
+const {lang,destination}=Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <meta http-equiv="refresh" content={'0;url='+destination} />
+ <meta name="robots" content="noindex" />
+ <title>Corpus Iuris Civilis</title>
+ <link rel="canonical" href={new URL(destination,Astro.site).href} />
+ {langs.map(l=><link rel="alternate" hreflang={l} href={new URL(switchPath(destination,l),Astro.site).href} />)}
+ <link rel="alternate" hreflang="x-default" href={new URL(switchPath(destination,'es'),Astro.site).href} />
+</head>
+<body><main><h1>Corpus Iuris Civilis</h1><p><a href={destination}>{destination}</a></p></main></body>
+</html>

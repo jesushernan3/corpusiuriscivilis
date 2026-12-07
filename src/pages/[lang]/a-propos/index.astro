@@ -1,0 +1,8 @@
+---
+import Redirect from '../../../layouts/Redirect.astro';
+import { langs, fixedSlug } from '../../../i18n/routes';
+import type { Lang } from '../../../i18n/ui';
+export function getStaticPaths() { return langs.map(lang => ({params:{lang}})); }
+const lang=Astro.params.lang as Lang;
+---
+<Redirect lang={lang} destination={'/'+lang+'/'+fixedSlug('about',lang)+'/'} />

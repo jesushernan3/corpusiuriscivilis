@@ -1,0 +1,5 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ /es/ [R=301,L]
+</IfModule>
+ErrorDocument 404 /404.html

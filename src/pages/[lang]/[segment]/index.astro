@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BookMenu from '../../../components/BookMenu.astro';
+import { ui, type Lang } from '../../../i18n/ui';
+import { langs, obras, fixed, fixedSlug, bookSlugs, type Fixed, type Obra, workPath } from '../../../i18n/routes';
+export function getStaticPaths() {
+  return langs.flatMap(lang => [
+    ...obras.map(segment => ({ params: { lang, segment }, props: { kind: 'obra' } })),
+    ...fixed.map(key => ({ params: { lang, segment: fixedSlug(key,lang) }, props: { kind: key } })),
+  ]);
+}
+const lang = Astro.params.lang as Lang;
+const segment = Astro.params.segment!;
+const kind = Astro.props.kind as Fixed | 'obra';
+const isObra = kind === 'obra';
+const obra = isObra ? segment as Obra : undefined;
+const category = obra ? ui.categories[obra][lang] : undefined;
+const fixedContent = !isObra ? ui[kind][lang] : undefined;
+const title = category?.title ?? fixedContent?.title ?? '';
+---
+<BaseLayout lang={lang} title={title}>
+  {isObra && obra ? (
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 md:grid-cols-[260px_minmax(0,1fr)]">
+      <aside class="bg-white p-5 rounded-md"><BookMenu lang={lang} obra={obra}/></aside>
+      <main class="min-w-0 bg-white p-5 rounded-md"><article id="main-content" class="mx-auto max-w-3xl space-y-10 text-justify"><header class="space-y-4"><h1 class="text-4xl font-semibold tracking-tight text-zinc-950">{category?.title}</h1>{category && 'eyebrow' in category && <p class="text-sm font-medium uppercase tracking-[0.2em] text-zinc-500">{category.eyebrow}</p>}</header><div class="space-y-8"><section class="space-y-3"><p class="text-lg leading-8 text-zinc-600">{category?.body}</p></section></div></article></main>
+    </div>
+  ) : (
+    <main class={kind==='about'?'bg-white rounded-2xl mx-auto max-w-4xl px-6 py-6':'mx-auto max-w-4xl px-4 py-6'}>
+      {kind==='about' && <p class="text-sm font-medium uppercase tracking-wider text-zinc-500">Corpus Iuris Civilis</p>}
+      {kind==='contact' && <p class="text-sm font-medium uppercase tracking-wider text-zinc-500">Corpus Iuris Civilis</p>}
+      <h1 class={kind==='about'||kind==='contact'?'mt-3 text-3xl font-semibold tracking-tight text-zinc-950':'text-3xl font-semibold tracking-tight'}>{fixedContent?.title}</h1>
+      {kind==='about' && fixedContent && 'subtitle' in fixedContent && <><p class="mt-4 text-lg leading-8 text-zinc-600">{fixedContent.subtitle}</p><div class="mt-10 space-y-5 text-base leading-8 text-zinc-700">{fixedContent.paragraphs.map(p => <p>{p}</p>)}</div></>}
+      {kind==='contact' && fixedContent && 'subtitle' in fixedContent && <><p class="mt-4 text-lg leading-8 text-zinc-600">{fixedContent.subtitle}</p><div class="mt-10 rounded-2xl border border-zinc-200 bg-white p-6"><p class="text-base leading-8 text-zinc-700">{fixedContent.intro}</p><div class="mt-6"><div class="text-sm font-medium text-zinc-500">{fixedContent.emailLabel}</div><a href="mailto:contacto@crmode.com" class="mt-1 inline-block text-base font-medium text-zinc-950 underline underline-offset-4">contacto@crmode.com</a></div><p class="mt-6 text-sm leading-6 text-zinc-500">{fixedContent.note}</p></div></>}
+      {(kind==='terms'||kind==='privacy'||kind==='licenses') && fixedContent && 'text' in fixedContent && <div class:list={['prose prose-zinc mt-8',kind==='terms'&&'whitespace-pre-line']}>{kind==='terms'?fixedContent.text:<p>{fixedContent.text}</p>}</div>}
+    </main>
+  )}
+</BaseLayout>

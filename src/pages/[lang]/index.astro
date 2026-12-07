@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui, type Lang } from '../../i18n/ui';
+import { langs } from '../../i18n/routes';
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const home = ui.home;
+---
+<BaseLayout lang={lang} title={home.title[lang]} description={home.description[lang]}>
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10 max-w-xl mx-auto p-5 bg-white rounded-md">
+      <h1 class="text-4xl font-semibold tracking-tight">{home.title[lang]}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-zinc-600 text-justify">{home.description[lang]}</p>
+    </section>
+  </main>
+</BaseLayout>
