@@ -95,3 +95,24 @@ export function bookName(libro: string, lang: Lang, obra: Obra) {
     return (lang === "es" ? "Libro " : "Book ") + roman(Number(libro));
   return libro;
 }
+
+export const workLabels: Record<Lang, Record<Obra, string>> = {
+  es: {
+    codex: "Codex",
+    digesto: "Digesto",
+    instituciones: "Instituciones",
+    novelas: "Novelas",
+  },
+  la: {
+    codex: "Codex",
+    digesto: "Digesta",
+    instituciones: "Institutiones",
+    novelas: "Novellae",
+  },
+  en: {
+    codex: "Codex",
+    digesto: "Digest",
+    instituciones: "Institutes",
+    novelas: "Novels",
+  },
+};

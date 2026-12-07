@@ -3,82 +3,57 @@ import BaseLayout from "../../../../../layouts/BaseLayout.astro";
 import BookMenu from "../../../../../components/BookMenu.astro";
 import Breadcrumbs from "../../../../../components/Breadcrumbs.astro";
 import { ui, type Lang } from "../../../../../i18n/ui";
-import { langs, type Obra, workPath } from "../../../../../i18n/routes";
-import { corpusBooks } from "../../../../../lib/corpus";
+import {
+  langs,
+  type Obra,
+  workPath,
+  workLabels,
+} from "../../../../../i18n/routes";
+import {
+  corpusBooks,
+  corpusTextPages,
+  textPageHref,
+} from "../../../../../lib/corpus";
 export async function getStaticPaths() {
   const books = await corpusBooks();
-  return books.flatMap((book, bookIndex) => {
-    const base = book.variants.la ?? Object.values(book.variants)[0];
-    return base.titulos.flatMap((baseTitle: any, titleIndex: number) =>
-      langs.map((lang) => {
-        const data = book.variants[lang] ?? base;
-        const title =
-          data.titulos.find((t: any) => t.id === baseTitle.id) ?? baseTitle;
-        const previous =
-          titleIndex > 0
-            ? { book, title: base.titulos[titleIndex - 1] }
-            : books[bookIndex - 1]?.obra === book.obra
-              ? {
-                  book: books[bookIndex - 1],
-                  title: (
-                    books[bookIndex - 1].variants.la ??
-                    Object.values(books[bookIndex - 1].variants)[0]
-                  ).titulos.at(-1),
-                }
-              : undefined;
-        const next =
-          titleIndex < base.titulos.length - 1
-            ? { book, title: base.titulos[titleIndex + 1] }
-            : books[bookIndex + 1]?.obra === book.obra
-              ? {
-                  book: books[bookIndex + 1],
-                  title: (
-                    books[bookIndex + 1].variants.la ??
-                    Object.values(books[bookIndex + 1].variants)[0]
-                  ).titulos[0],
-                }
-              : undefined;
-        return {
-          params: {
-            lang,
-            segment: book.obra,
-            libro: book.libro,
-            titulo: baseTitle.id.split(".").at(-1),
+  const pages = corpusTextPages(books);
+  return pages.flatMap((page, index) => {
+    if (page.direct) return [];
+    const { book, title: baseTitle } = page;
+    return langs.map((lang) => {
+      const data = book.variants[lang] ?? book.variants.la;
+      const title =
+        data.titulos.find((t: any) => t.id === baseTitle.id) ?? baseTitle;
+      const prev =
+        pages[index - 1]?.book.obra === book.obra
+          ? pages[index - 1]
+          : undefined;
+      const next =
+        pages[index + 1]?.book.obra === book.obra
+          ? pages[index + 1]
+          : undefined;
+      return {
+        params: {
+          lang,
+          segment: book.obra,
+          libro: book.libro,
+          titulo: baseTitle.id.split(".").at(-1),
+        },
+        props: {
+          data,
+          title,
+          textLang: book.variants[lang] ? lang : "la",
+          previous: prev && {
+            href: textPageHref(lang, prev),
+            rubrica: prev.title.rubrica ?? prev.book.libro,
           },
-          props: {
-            data,
-            title,
-            textLang:
-              book.variants[lang] &&
-              data.titulos.some((t: any) => t.id === baseTitle.id)
-                ? lang
-                : "la",
-            previous: previous?.title
-              ? {
-                  href: workPath(
-                    lang,
-                    book.obra,
-                    previous.book.libro,
-                    previous.title.id.split(".").at(-1),
-                  ),
-                  rubrica: previous.title.rubrica,
-                }
-              : undefined,
-            next: next?.title
-              ? {
-                  href: workPath(
-                    lang,
-                    book.obra,
-                    next.book.libro,
-                    next.title.id.split(".").at(-1),
-                  ),
-                  rubrica: next.title.rubrica,
-                }
-              : undefined,
+          next: next && {
+            href: textPageHref(lang, next),
+            rubrica: next.title.rubrica ?? next.book.libro,
           },
-        };
-      }),
-    );
+        },
+      };
+    });
   });
 }
 const lang = Astro.params.lang as Lang;
@@ -99,7 +74,7 @@ const notice = lang !== textLang;
     >
       <Breadcrumbs
         items={[
-          { label: obra, href: workPath(lang, obra) },
+          { label: workLabels[lang][obra], href: workPath(lang, obra) },
           { label: data.titulo_libro, href: workPath(lang, obra, libro) },
           { label: title.rubrica },
         ]}
@@ -123,9 +98,16 @@ const notice = lang !== textLang;
         {title.fragmentos.map((f: any) => (
           <section id={f.id} class="scroll-mt-24 border-t border-gray-400 py-3">
             <h2 class="font-bold">{f.id}</h2>
-            {f.inscriptio && <p class="font-semibold">{f.inscriptio}</p>}
+            {f.inscriptio && <p class="font-semibold italic">{f.inscriptio}</p>}
             {f.parrafos.map((p: string) => (
-              <p class="mb-3 text-justify">{p}</p>
+              <p
+                class:list={[
+                  "mb-3 text-justify",
+                  f.marcador && "italic text-zinc-500",
+                ]}
+              >
+                {p}
+              </p>
             ))}
           </section>
         ))}
@@ -146,6 +128,7 @@ const notice = lang !== textLang;
       </nav>
       <p class="mt-8 text-xs text-zinc-500">
         {data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a>
+        {data.fuente.nota && <> · {data.fuente.nota}</>}
       </p>
     </main>
   </div>

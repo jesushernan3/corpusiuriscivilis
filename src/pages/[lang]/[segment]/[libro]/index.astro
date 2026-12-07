@@ -3,14 +3,60 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import BookMenu from "../../../../components/BookMenu.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import { ui, type Lang } from "../../../../i18n/ui";
-import { langs, type Obra, workPath } from "../../../../i18n/routes";
-import { corpusBooks } from "../../../../lib/corpus";
+import {
+  langs,
+  type Obra,
+  workPath,
+  workLabels,
+} from "../../../../i18n/routes";
+import {
+  corpusBooks,
+  corpusTextPages,
+  textPageHref,
+} from "../../../../lib/corpus";
 export async function getStaticPaths() {
   const books = await corpusBooks();
+  const pages = corpusTextPages(books);
   return books.flatMap((book) =>
     langs.map((lang) => ({
       params: { lang, segment: book.obra, libro: book.libro },
       props: {
+        previous: (() => {
+          const index = pages.findIndex(
+            (page) =>
+              page.direct &&
+              page.book.obra === book.obra &&
+              page.book.libro === book.libro,
+          );
+          const prev =
+            index > 0 && pages[index - 1].book.obra === book.obra
+              ? pages[index - 1]
+              : undefined;
+          return (
+            prev && {
+              href: textPageHref(lang, prev),
+              label: prev.title.rubrica ?? prev.book.libro,
+            }
+          );
+        })(),
+        next: (() => {
+          const index = pages.findIndex(
+            (page) =>
+              page.direct &&
+              page.book.obra === book.obra &&
+              page.book.libro === book.libro,
+          );
+          const following =
+            index >= 0 && pages[index + 1]?.book.obra === book.obra
+              ? pages[index + 1]
+              : undefined;
+          return (
+            following && {
+              href: textPageHref(lang, following),
+              label: following.title.rubrica ?? following.book.libro,
+            }
+          );
+        })(),
         data: book.variants[lang] ?? book.variants.la,
         textLang: book.variants[lang] ? lang : "la",
       },
@@ -20,8 +66,9 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const obra = Astro.params.segment as Obra;
 const libro = Astro.params.libro!;
-const { data, textLang } = Astro.props;
+const { data, textLang, previous, next } = Astro.props;
 const notice = lang !== textLang;
+const directText = obra === "novelas" || !/^\d+$/.test(libro);
 ---
 
 <BaseLayout lang={lang} title={data.titulo_libro}>
@@ -35,7 +82,7 @@ const notice = lang !== textLang;
     >
       <Breadcrumbs
         items={[
-          { label: obra, href: workPath(lang, obra) },
+          { label: workLabels[lang][obra], href: workPath(lang, obra) },
           { label: data.titulo_libro },
         ]}
       />
@@ -51,18 +98,73 @@ const notice = lang !== textLang;
           {ui.labels[lang].translation}
         </p>
       )}
-      <nav lang={notice ? "la" : undefined} class="space-y-3">
-        {data.titulos.map((t: any) => (
-          <a
-            class="block text-zinc-700 hover:underline"
-            href={workPath(lang, obra, libro, t.id.split(".").at(-1))}
-          >
-            {t.id}. {t.rubrica}
-          </a>
-        ))}
-      </nav>
+      {directText ? (
+        <article
+          lang={notice ? "la" : undefined}
+          class="prose prose-zinc max-w-none overflow-y-auto scroll-smooth"
+        >
+          {data.titulos
+            .flatMap((t: any) => t.fragmentos)
+            .map((f: any) => (
+              <section
+                id={f.id}
+                class="scroll-mt-24 border-t border-gray-400 py-3"
+              >
+                <h2 class="font-bold">{f.id}</h2>
+                {f.inscriptio && <p class="font-semibold">{f.inscriptio}</p>}
+                {f.parrafos.map((p: string) => (
+                  <p
+                    class:list={[
+                      "mb-3 text-justify",
+                      f.marcador && "italic text-zinc-500",
+                    ]}
+                  >
+                    {p}
+                  </p>
+                ))}
+              </section>
+            ))}
+        </article>
+      ) : (
+        <nav lang={notice ? "la" : undefined} class="space-y-3">
+          {data.titulos.map((t: any) =>
+            t.sin_texto ? (
+              <span class="block text-zinc-500">
+                {obra === "codex" ? "C. " : ""}
+                {t.id}
+                {t.rubrica ? ` — ${t.rubrica}` : ""} —{" "}
+                {ui.labels[lang].noSourceText}
+              </span>
+            ) : (
+              <a
+                class="block text-zinc-700 hover:underline"
+                href={workPath(lang, obra, libro, t.id.split(".").at(-1))}
+              >
+                {t.id}. {t.rubrica}
+              </a>
+            ),
+          )}
+        </nav>
+      )}
+      {directText && (
+        <nav class="mt-8 flex justify-between text-sm">
+          {previous ? (
+            <a href={previous.href}>
+              ← {ui.labels[lang].previous}: {previous.label}
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a href={next.href}>
+              {ui.labels[lang].next}: {next.label} →
+            </a>
+          )}
+        </nav>
+      )}
       <p class="mt-8 text-xs text-zinc-500">
         {data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a>
+        {data.fuente.nota && <> · {data.fuente.nota}</>}
       </p>
     </main>
   </div>

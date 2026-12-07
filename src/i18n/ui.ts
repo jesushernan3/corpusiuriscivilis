@@ -230,6 +230,7 @@ export const ui = {
       book: "Libro",
       next: "Siguiente",
       previous: "Anterior",
+      noSourceText: "sin texto en la fuente",
       translation:
         "Traducción en curso. Se muestra el texto original en latín.",
     },
@@ -240,6 +241,7 @@ export const ui = {
       book: "Book",
       next: "Next",
       previous: "Previous",
+      noSourceText: "textus in fonte deest",
       translation: "Translation in progress. The original Latin text is shown.",
     },
     en: {
@@ -249,6 +251,7 @@ export const ui = {
       book: "Book",
       next: "Next",
       previous: "Previous",
+      noSourceText: "no text in the source",
       translation: "Translation in progress. The original Latin text is shown.",
     },
   },

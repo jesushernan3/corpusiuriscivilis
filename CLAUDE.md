@@ -29,6 +29,7 @@ El plan, las decisiones tomadas y las pendientes están en `docs/plan-astro.md`.
 - Toda página de texto muestra su fuente (edición y URL de Grenoble; para el inglés, "S. P. Scott, *The Civil Law*, Cincinnati, 1932").
 - El español no se traduce con IA generativa. Cuando llegue (CIC04), será traducción automática (Google Translate, DeepL o similar), marcada como "Traducción automática, en revisión". Nunca se presenta como traducción publicada.
 - No inventar numeraciones: si la fuente salta un número o repite uno, se respeta y se reporta en la bitácora.
+- Los huecos de la fuente (títulos sin texto, marcadores como "Here there is a Greek text") se representan tal cual y se reportan; no frenan la tarea. La regla completa está en CIC02, "Huecos de la fuente".
 
 ## Estética (migración 1:1)
 - Se mantiene el diseño actual: fondo `gray-100`, tarjetas blancas `rounded-md`, tipografía y grises `zinc`, header con "CORPUS IURIS CIVILIS" + barra sticky con las 4 obras y el selector de idioma, menú lateral de 260 px en escritorio, texto justificado.

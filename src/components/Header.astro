@@ -1,7 +1,7 @@
 ---
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import type { Lang } from "../i18n/ui";
-import { obras } from "../i18n/routes";
+import { obras, workLabels } from "../i18n/routes";
 interface Props {
   lang: Lang;
   path: string;
@@ -32,13 +32,7 @@ const { lang, path } = Astro.props;
           ]}
           href={"/" + lang + "/" + obra + "/"}
         >
-          {obra === "codex"
-            ? "Codex"
-            : obra === "digesto"
-              ? "Digesto"
-              : obra === "instituciones"
-                ? "Instituciones"
-                : "Novelas"}
+          {workLabels[lang][obra]}
         </a>
       ))}
     </nav>
