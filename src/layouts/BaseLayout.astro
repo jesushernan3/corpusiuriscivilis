@@ -10,12 +10,14 @@ interface Props {
   title: string;
   description?: string;
   path?: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
 }
 const {
   lang,
   title,
   description = "Corpus Iuris Civilis",
   path = Astro.url.pathname,
+  alternatePaths,
 } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 ---
@@ -32,13 +34,17 @@ const canonical = new URL(path, Astro.site).href;
       <link
         rel="alternate"
         hreflang={l}
-        href={new URL(switchPath(path, l), Astro.site).href}
+        href={
+          new URL(alternatePaths?.[l] ?? switchPath(path, l), Astro.site).href
+        }
       />
     ))}
     <link
       rel="alternate"
       hreflang="x-default"
-      href={new URL(switchPath(path, "es"), Astro.site).href}
+      href={
+        new URL(alternatePaths?.es ?? switchPath(path, "es"), Astro.site).href
+      }
     />
     <script
       defer
@@ -47,7 +53,7 @@ const canonical = new URL(path, Astro.site).href;
     ></script>
   </head>
   <body>
-    <Header lang={lang} path={path} />
+    <Header lang={lang} path={path} alternatePaths={alternatePaths} />
     <div class="min-h-screen bg-gray-100 py-10">
       <slot />
     </div>

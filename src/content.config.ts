@@ -19,6 +19,8 @@ const corpus = defineCollection({
         id: z.string(),
         rubrica: z.string().nullable(),
         sin_texto: z.boolean().optional(),
+        bloque: z.boolean().optional(),
+        parrafos: z.array(z.string()).optional(),
         fragmentos: z.array(
           z.object({
             id: z.string(),

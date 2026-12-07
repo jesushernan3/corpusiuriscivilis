@@ -53,6 +53,8 @@ src/content/corpus/{obra}/{libro}.{lang}.json
 - Cuando un título figura en la fuente sin fragmentos, se conserva con `"fragmentos": []`, `"sin_texto": true` y `"rubrica": null` si la rúbrica falta. Queda en el índice sin enlace ni página propia; anterior/siguiente lo saltean.
 - Un fragmento que reproduce un aviso de ausencia en Grenoble (por ejemplo, texto griego aún no disponible) lleva `"marcador": true`; el aviso se conserva literalmente y se muestra en itálica y gris. Ambos casos se cuentan en el reporte del corpus latino.
 - `fuente.nota` conserva los créditos de edición o corrección cuando la página los declara.
+- Si Scott no divide un título en secciones y el latín tiene un solo fragmento, todo el inglés se asigna a ese fragmento. Si el latín tiene varios, el título inglés lleva `"bloque": true`, `"parrafos": [...]` y `"fragmentos": []`; se muestra como bloque único y se reporta `bloque_sin_secciones`, sin contar esos fragmentos como alineados. Si Scott no tiene texto, el título queda faltante.
+- Si un título latino está `sin_texto` pero Scott sí trae fragmentos (C.10.31), el texto inglés tiene página propia solo en `/en/`; `/la/` y `/es/` conservan el hueco en el índice del libro. Los alternates de la página inglesa apuntan a esos índices.
 - `estado`: `original` (latín), `scott` (inglés), `automatica` (español con traducción automática, en revisión).
 - Los `id` son **los mismos en los tres idiomas**: así se alinea cada fragmento y más adelante se puede mostrar latín y traducción lado a lado.
 - `inscriptio` solo existe en el Digesto (autor y obra del jurista). En el Codex, la suscripción (fecha, cónsules) queda dentro de `parrafos` tal como viene.

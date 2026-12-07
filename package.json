@@ -9,7 +9,8 @@
     "verify": "node scripts/verify-build.mjs",
     "corpus:la": "node scripts/corpus-la.mjs",
     "corpus:la:check": "node scripts/check-samples.mjs",
-    "format": "prettier --write \"src/**/*.{astro,ts,mjs}\" \"scripts/**/*.{astro,ts,mjs}\""
+    "format": "prettier --write \"src/**/*.{astro,ts,mjs}\" \"scripts/**/*.{astro,ts,mjs}\"",
+    "corpus:en": "node --expose-gc --max-old-space-size=4096 scripts/corpus-en.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",

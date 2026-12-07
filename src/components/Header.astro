@@ -5,8 +5,9 @@ import { obras, workLabels } from "../i18n/routes";
 interface Props {
   lang: Lang;
   path: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
 }
-const { lang, path } = Astro.props;
+const { lang, path, alternatePaths } = Astro.props;
 ---
 
 <header class="border-b border-zinc-200 bg-white">
@@ -36,6 +37,6 @@ const { lang, path } = Astro.props;
         </a>
       ))}
     </nav>
-    <LanguageSwitcher lang={lang} path={path} />
+    <LanguageSwitcher lang={lang} path={path} alternatePaths={alternatePaths} />
   </div>
 </div>

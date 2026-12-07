@@ -4,14 +4,15 @@ import { langs, switchPath } from "../i18n/routes";
 interface Props {
   lang: Lang;
   path: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
 }
-const { lang, path } = Astro.props;
+const { lang, path, alternatePaths } = Astro.props;
 ---
 
 <div class="flex shrink-0 items-center justify-center gap-1 border-t border-zinc-200 bg-white px-2 py-2 sm:ml-auto sm:border-l sm:border-t-0 sm:py-0">
   {langs.map((l) => (
     <a
-      href={switchPath(path, l)}
+      href={alternatePaths?.[l] ?? switchPath(path, l)}
       hreflang={l}
       aria-current={l === lang ? "page" : undefined}
       class:list={[

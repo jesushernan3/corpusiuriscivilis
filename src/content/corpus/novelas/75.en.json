@@ -1,0 +1,27 @@
+{
+  "obra": "novelas",
+  "libro": "75",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N75_Scott.htm"
+  },
+  "titulo_libro": "75",
+  "titulos": [
+    {
+      "id": "75",
+      "rubrica": "Novel 75",
+      "fragmentos": [
+        {
+          "id": "75.1",
+          "parrafos": [
+            "The Quaestor shall hear and determine appeals taken in Sicily, and shall confirm by decrees the defenders and municipal magistrates who may be elected in this part of Our dominions.",
+            "EPITOME OF THE SAME NOVEL, FROM JULIANUS.",
+            "We order that appeals taken from the decisions of a Praetor, General, or any other magistrate in Sicily, shall be brought in this royal city before the Quaestor; and We desire that the latter shall hear the causes of appeal, render the decision, and refer it to Us, in order that it may be affirmed. If any other civil matter should arise, such, for instance, as the confirmation of a defender, or the decree of a municipal magistrate of a Sicilian city, application must also be made to the Quaestor, and the confirmation shall be made by him, for he is invested with Our full authority."
+          ]
+        }
+      ]
+    }
+  ]
+}

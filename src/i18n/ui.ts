@@ -141,15 +141,15 @@ export const ui = {
   licenses: {
     es: {
       title: "Licencias",
-      text: "Los textos originales pertenecen a sus respectivas fuentes y autores históricos.",
+      text: "El texto latino proviene de las ediciones disponibles en la Universidad Grenoble Alpes. La traducción inglesa de S. P. Scott, The Civil Law (Cincinnati, 1932), se reproduce desde Grenoble; su copyright de 1932 venció sin renovación.",
     },
     la: {
       title: "Licenses",
-      text: "Original texts belong to their respective historical sources and authors.",
+      text: "The Latin text comes from the editions hosted by the University of Grenoble Alpes. S. P. Scott’s English translation, The Civil Law (Cincinnati, 1932), is reproduced from Grenoble; its 1932 copyright expired without renewal.",
     },
     en: {
       title: "Licenses",
-      text: "Original texts belong to their respective historical sources and authors.",
+      text: "The Latin text comes from the editions hosted by the University of Grenoble Alpes. S. P. Scott’s English translation, The Civil Law (Cincinnati, 1932), is reproduced from Grenoble; its 1932 copyright expired without renewal.",
     },
   },
   categories: {
@@ -231,6 +231,10 @@ export const ui = {
       next: "Siguiente",
       previous: "Anterior",
       noSourceText: "sin texto en la fuente",
+      notTranslatedByScott: "No traducido por Scott",
+      scottUndivided:
+        "La traducción de Scott no está dividida en secciones aquí.",
+      scottCaution: "",
       translation:
         "Traducción en curso. Se muestra el texto original en latín.",
     },
@@ -242,6 +246,9 @@ export const ui = {
       next: "Next",
       previous: "Previous",
       noSourceText: "textus in fonte deest",
+      notTranslatedByScott: "A Scotto non translatum",
+      scottUndivided: "Versio Scott hic in sectiones non divisa est.",
+      scottCaution: "",
       translation: "Translation in progress. The original Latin text is shown.",
     },
     en: {
@@ -252,6 +259,10 @@ export const ui = {
       next: "Next",
       previous: "Previous",
       noSourceText: "no text in the source",
+      notTranslatedByScott: "Not translated by Scott",
+      scottUndivided: "Scott's translation is not divided into sections here.",
+      scottCaution:
+        "Scott's translation (1932) is often criticized and does not always meet scholarly standards.",
       translation: "Translation in progress. The original Latin text is shown.",
     },
   },

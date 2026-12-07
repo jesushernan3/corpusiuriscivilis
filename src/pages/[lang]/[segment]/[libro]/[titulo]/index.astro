@@ -13,6 +13,7 @@ import {
   corpusBooks,
   corpusTextPages,
   textPageHref,
+  displayFragments,
 } from "../../../../../lib/corpus";
 export async function getStaticPaths() {
   const books = await corpusBooks();
@@ -20,50 +21,77 @@ export async function getStaticPaths() {
   return pages.flatMap((page, index) => {
     if (page.direct) return [];
     const { book, title: baseTitle } = page;
-    return langs.map((lang) => {
-      const data = book.variants[lang] ?? book.variants.la;
-      const title =
-        data.titulos.find((t: any) => t.id === baseTitle.id) ?? baseTitle;
-      const prev =
-        pages[index - 1]?.book.obra === book.obra
-          ? pages[index - 1]
-          : undefined;
-      const next =
-        pages[index + 1]?.book.obra === book.obra
-          ? pages[index + 1]
-          : undefined;
-      return {
-        params: {
-          lang,
-          segment: book.obra,
-          libro: book.libro,
-          titulo: baseTitle.id.split(".").at(-1),
-        },
-        props: {
-          data,
-          title,
-          textLang: book.variants[lang] ? lang : "la",
-          previous: prev && {
-            href: textPageHref(lang, prev),
-            rubrica: prev.title.rubrica ?? prev.book.libro,
+    return langs
+      .filter((lang) => !page.englishOnly || lang === "en")
+      .map((lang) => {
+        const data = book.variants[lang] ?? book.variants.la;
+        const sourceTitle =
+          lang === "en"
+            ? book.variants.en?.titulos.find((t: any) => t.id === baseTitle.id)
+            : data.titulos.find((t: any) => t.id === baseTitle.id);
+        const title =
+          lang === "en"
+            ? {
+                ...baseTitle,
+                rubrica: sourceTitle?.rubrica ?? baseTitle.rubrica,
+                fragmentos: displayFragments(baseTitle, sourceTitle, lang),
+                bloque: sourceTitle?.bloque,
+                parrafos: sourceTitle?.parrafos,
+              }
+            : (sourceTitle ?? baseTitle);
+        const prev = pages
+          .slice(0, index)
+          .reverse()
+          .find(
+            (p) =>
+              p.book.obra === book.obra && (!p.englishOnly || lang === "en"),
+          );
+        const next = pages
+          .slice(index + 1)
+          .find(
+            (p) =>
+              p.book.obra === book.obra && (!p.englishOnly || lang === "en"),
+          );
+        return {
+          params: {
+            lang,
+            segment: book.obra,
+            libro: book.libro,
+            titulo: baseTitle.id.split(".").at(-1),
           },
-          next: next && {
-            href: textPageHref(lang, next),
-            rubrica: next.title.rubrica ?? next.book.libro,
+          props: {
+            data,
+            latinSource: book.variants.la?.fuente,
+            alternatePaths: page.englishOnly
+              ? {
+                  es: workPath("es", book.obra, book.libro),
+                  la: workPath("la", book.obra, book.libro),
+                }
+              : undefined,
+            title,
+            textLang: lang === "en" ? "en" : book.variants[lang] ? lang : "la",
+            previous: prev && {
+              href: textPageHref(lang, prev),
+              rubrica: prev.title.rubrica ?? prev.book.libro,
+            },
+            next: next && {
+              href: textPageHref(lang, next),
+              rubrica: next.title.rubrica ?? next.book.libro,
+            },
           },
-        },
-      };
-    });
+        };
+      });
   });
 }
 const lang = Astro.params.lang as Lang;
 const obra = Astro.params.segment as Obra;
 const libro = Astro.params.libro!;
-const { data, title, textLang, previous, next } = Astro.props;
+const { data, latinSource, alternatePaths, title, textLang, previous, next } =
+  Astro.props;
 const notice = lang !== textLang;
 ---
 
-<BaseLayout lang={lang} title={title.rubrica}>
+<BaseLayout lang={lang} title={title.rubrica} alternatePaths={alternatePaths}>
   <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 md:grid-cols-[260px_minmax(0,1fr)]">
     <aside class="bg-white p-5 rounded-md">
       <BookMenu lang={lang} obra={obra} libro={libro} />
@@ -95,9 +123,31 @@ const notice = lang !== textLang;
         lang={notice ? "la" : undefined}
         class="prose prose-zinc max-w-none overflow-y-auto scroll-smooth"
       >
+        {title.bloque && (
+          <section>
+            <p role="note" class="mb-4 italic text-zinc-500">
+              {ui.labels[lang].scottUndivided}
+            </p>
+            {title.parrafos?.map((p: string) => (
+              <p class="mb-3 text-justify">{p}</p>
+            ))}
+          </section>
+        )}
         {title.fragmentos.map((f: any) => (
-          <section id={f.id} class="scroll-mt-24 border-t border-gray-400 py-3">
+          <section
+            id={f.id}
+            lang={f.textLang === "la" ? "la" : undefined}
+            class="scroll-mt-24 border-t border-gray-400 py-3"
+          >
             <h2 class="font-bold">{f.id}</h2>
+            {f.notTranslated && (
+              <p data-translation-notice class="text-sm italic text-zinc-500">
+                {ui.labels[lang].notTranslatedByScott}
+              </p>
+            )}
+            {!f.parrafos.length && (
+              <p class="italic text-zinc-500">{ui.labels[lang].noSourceText}</p>
+            )}
             {f.inscriptio && <p class="font-semibold italic">{f.inscriptio}</p>}
             {f.parrafos.map((p: string) => (
               <p
@@ -130,6 +180,17 @@ const notice = lang !== textLang;
         {data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a>
         {data.fuente.nota && <> · {data.fuente.nota}</>}
       </p>
+      {lang === "en" &&
+        title.fragmentos.some((f: any) => f.notTranslated) &&
+        latinSource && (
+          <p class="mt-2 text-xs text-zinc-500">
+            {latinSource.edicion} ·{" "}
+            <a href={latinSource.url}>{latinSource.url}</a>
+          </p>
+        )}
+      {lang === "en" && (
+        <p class="mt-2 text-xs text-zinc-500">{ui.labels.en.scottCaution}</p>
+      )}
     </main>
   </div>
 </BaseLayout>

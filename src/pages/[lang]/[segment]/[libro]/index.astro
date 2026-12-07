@@ -13,6 +13,7 @@ import {
   corpusBooks,
   corpusTextPages,
   textPageHref,
+  displayFragments,
 } from "../../../../lib/corpus";
 export async function getStaticPaths() {
   const books = await corpusBooks();
@@ -57,8 +58,28 @@ export async function getStaticPaths() {
             }
           );
         })(),
-        data: book.variants[lang] ?? book.variants.la,
-        textLang: book.variants[lang] ? lang : "la",
+        data: (() => {
+          const base = book.variants.la!;
+          const selected = book.variants[lang] ?? base;
+          if (lang !== "en") return selected;
+          return {
+            ...selected,
+            titulos: base.titulos.map((t: any) => {
+              const en = book.variants.en?.titulos.find(
+                (x: any) => x.id === t.id,
+              );
+              return {
+                ...t,
+                rubrica: en?.rubrica ?? t.rubrica,
+                fragmentos: displayFragments(t, en, lang),
+                bloque: en?.bloque,
+                parrafos: en?.parrafos,
+              };
+            }),
+          };
+        })(),
+        latinSource: book.variants.la?.fuente,
+        textLang: lang === "en" ? "en" : book.variants[lang] ? lang : "la",
       },
     })),
   );
@@ -66,7 +87,7 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const obra = Astro.params.segment as Obra;
 const libro = Astro.params.libro!;
-const { data, textLang, previous, next } = Astro.props;
+const { data, latinSource, textLang, previous, next } = Astro.props;
 const notice = lang !== textLang;
 const directText = obra === "novelas" || !/^\d+$/.test(libro);
 ---
@@ -104,13 +125,39 @@ const directText = obra === "novelas" || !/^\d+$/.test(libro);
           class="prose prose-zinc max-w-none overflow-y-auto scroll-smooth"
         >
           {data.titulos
+            .filter((t: any) => t.bloque)
+            .map((t: any) => (
+              <section>
+                <p role="note" class="mb-4 italic text-zinc-500">
+                  {ui.labels[lang].scottUndivided}
+                </p>
+                {t.parrafos?.map((p: string) => (
+                  <p class="mb-3 text-justify">{p}</p>
+                ))}
+              </section>
+            ))}
+          {data.titulos
             .flatMap((t: any) => t.fragmentos)
             .map((f: any) => (
               <section
                 id={f.id}
+                lang={f.textLang === "la" ? "la" : undefined}
                 class="scroll-mt-24 border-t border-gray-400 py-3"
               >
                 <h2 class="font-bold">{f.id}</h2>
+                {f.notTranslated && (
+                  <p
+                    data-translation-notice
+                    class="text-sm italic text-zinc-500"
+                  >
+                    {ui.labels[lang].notTranslatedByScott}
+                  </p>
+                )}
+                {!f.parrafos.length && (
+                  <p class="italic text-zinc-500">
+                    {ui.labels[lang].noSourceText}
+                  </p>
+                )}
                 {f.inscriptio && <p class="font-semibold">{f.inscriptio}</p>}
                 {f.parrafos.map((p: string) => (
                   <p
@@ -128,7 +175,7 @@ const directText = obra === "novelas" || !/^\d+$/.test(libro);
       ) : (
         <nav lang={notice ? "la" : undefined} class="space-y-3">
           {data.titulos.map((t: any) =>
-            t.sin_texto ? (
+            t.sin_texto && !(lang === "en" && t.fragmentos.length > 0) ? (
               <span class="block text-zinc-500">
                 {obra === "codex" ? "C. " : ""}
                 {t.id}
@@ -166,6 +213,19 @@ const directText = obra === "novelas" || !/^\d+$/.test(libro);
         {data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a>
         {data.fuente.nota && <> · {data.fuente.nota}</>}
       </p>
+      {lang === "en" &&
+        data.titulos.some((t: any) =>
+          t.fragmentos.some((f: any) => f.notTranslated),
+        ) &&
+        latinSource && (
+          <p class="mt-2 text-xs text-zinc-500">
+            {latinSource.edicion} ·{" "}
+            <a href={latinSource.url}>{latinSource.url}</a>
+          </p>
+        )}
+      {lang === "en" && (
+        <p class="mt-2 text-xs text-zinc-500">{ui.labels.en.scottCaution}</p>
+      )}
     </main>
   </div>
 </BaseLayout>
