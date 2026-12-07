@@ -1,24 +1,28 @@
-import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
 
 const corpus = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/corpus' }),
+  loader: glob({ pattern: "**/*.json", base: "./src/content/corpus" }),
   schema: z.object({
-    obra: z.enum(['codex', 'digesto', 'instituciones', 'novelas']),
+    obra: z.enum(["codex", "digesto", "instituciones", "novelas"]),
     libro: z.string(),
-    lang: z.enum(['es', 'la', 'en']),
-    estado: z.enum(['original', 'scott', 'automatica']),
+    lang: z.enum(["es", "la", "en"]),
+    estado: z.enum(["original", "scott", "automatica"]),
     fuente: z.object({ edicion: z.string(), url: z.string().url() }),
     titulo_libro: z.string(),
-    titulos: z.array(z.object({
-      id: z.string(),
-      rubrica: z.string(),
-      fragmentos: z.array(z.object({
+    titulos: z.array(
+      z.object({
         id: z.string(),
-        inscriptio: z.string().optional(),
-        parrafos: z.array(z.string()),
-      })),
-    })),
+        rubrica: z.string(),
+        fragmentos: z.array(
+          z.object({
+            id: z.string(),
+            inscriptio: z.string().optional(),
+            parrafos: z.array(z.string()),
+          }),
+        ),
+      }),
+    ),
   }),
 });
 export const collections = { corpus };

@@ -1,41 +1,152 @@
 ---
-import BaseLayout from '../../../../../layouts/BaseLayout.astro';
-import BookMenu from '../../../../../components/BookMenu.astro';
-import Breadcrumbs from '../../../../../components/Breadcrumbs.astro';
-import { ui, type Lang } from '../../../../../i18n/ui';
-import { langs, type Obra, workPath } from '../../../../../i18n/routes';
-import { corpusBooks } from '../../../../../lib/corpus';
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import BookMenu from "../../../../../components/BookMenu.astro";
+import Breadcrumbs from "../../../../../components/Breadcrumbs.astro";
+import { ui, type Lang } from "../../../../../i18n/ui";
+import { langs, type Obra, workPath } from "../../../../../i18n/routes";
+import { corpusBooks } from "../../../../../lib/corpus";
 export async function getStaticPaths() {
- const books=await corpusBooks();
- return books.flatMap((book,bookIndex)=> {
-  const base=book.variants.la??Object.values(book.variants)[0];
-  return base.titulos.flatMap((baseTitle:any,titleIndex:number)=>langs.map(lang=>{
-   const data=book.variants[lang]??base;
-   const title=data.titulos.find((t:any)=>t.id===baseTitle.id)??baseTitle;
-   const previous=titleIndex>0?{book, title:base.titulos[titleIndex-1]}:books[bookIndex-1]?.obra===book.obra?{book:books[bookIndex-1],title:(books[bookIndex-1].variants.la??Object.values(books[bookIndex-1].variants)[0]).titulos.at(-1)}:undefined;
-   const next=titleIndex<base.titulos.length-1?{book,title:base.titulos[titleIndex+1]}:books[bookIndex+1]?.obra===book.obra?{book:books[bookIndex+1],title:(books[bookIndex+1].variants.la??Object.values(books[bookIndex+1].variants)[0]).titulos[0]}:undefined;
-   return {params:{lang,segment:book.obra,libro:book.libro,titulo:baseTitle.id.split('.').at(-1)},props:{data,title,textLang:book.variants[lang]&&data.titulos.some((t:any)=>t.id===baseTitle.id)?lang:'la',previous:previous?.title?{href:workPath(lang,book.obra,previous.book.libro,previous.title.id.split('.').at(-1)),rubrica:previous.title.rubrica}:undefined,next:next?.title?{href:workPath(lang,book.obra,next.book.libro,next.title.id.split('.').at(-1)),rubrica:next.title.rubrica}:undefined}};
-  }));
- });
+  const books = await corpusBooks();
+  return books.flatMap((book, bookIndex) => {
+    const base = book.variants.la ?? Object.values(book.variants)[0];
+    return base.titulos.flatMap((baseTitle: any, titleIndex: number) =>
+      langs.map((lang) => {
+        const data = book.variants[lang] ?? base;
+        const title =
+          data.titulos.find((t: any) => t.id === baseTitle.id) ?? baseTitle;
+        const previous =
+          titleIndex > 0
+            ? { book, title: base.titulos[titleIndex - 1] }
+            : books[bookIndex - 1]?.obra === book.obra
+              ? {
+                  book: books[bookIndex - 1],
+                  title: (
+                    books[bookIndex - 1].variants.la ??
+                    Object.values(books[bookIndex - 1].variants)[0]
+                  ).titulos.at(-1),
+                }
+              : undefined;
+        const next =
+          titleIndex < base.titulos.length - 1
+            ? { book, title: base.titulos[titleIndex + 1] }
+            : books[bookIndex + 1]?.obra === book.obra
+              ? {
+                  book: books[bookIndex + 1],
+                  title: (
+                    books[bookIndex + 1].variants.la ??
+                    Object.values(books[bookIndex + 1].variants)[0]
+                  ).titulos[0],
+                }
+              : undefined;
+        return {
+          params: {
+            lang,
+            segment: book.obra,
+            libro: book.libro,
+            titulo: baseTitle.id.split(".").at(-1),
+          },
+          props: {
+            data,
+            title,
+            textLang:
+              book.variants[lang] &&
+              data.titulos.some((t: any) => t.id === baseTitle.id)
+                ? lang
+                : "la",
+            previous: previous?.title
+              ? {
+                  href: workPath(
+                    lang,
+                    book.obra,
+                    previous.book.libro,
+                    previous.title.id.split(".").at(-1),
+                  ),
+                  rubrica: previous.title.rubrica,
+                }
+              : undefined,
+            next: next?.title
+              ? {
+                  href: workPath(
+                    lang,
+                    book.obra,
+                    next.book.libro,
+                    next.title.id.split(".").at(-1),
+                  ),
+                  rubrica: next.title.rubrica,
+                }
+              : undefined,
+          },
+        };
+      }),
+    );
+  });
 }
-const lang=Astro.params.lang as Lang;
-const obra=Astro.params.segment as Obra;
-const libro=Astro.params.libro!;
-const {data,title,textLang,previous,next}=Astro.props;
-const notice=lang!==textLang;
+const lang = Astro.params.lang as Lang;
+const obra = Astro.params.segment as Obra;
+const libro = Astro.params.libro!;
+const { data, title, textLang, previous, next } = Astro.props;
+const notice = lang !== textLang;
 ---
+
 <BaseLayout lang={lang} title={title.rubrica}>
- <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 md:grid-cols-[260px_minmax(0,1fr)]">
-  <aside class="bg-white p-5 rounded-md"><BookMenu lang={lang} obra={obra} libro={libro}/></aside>
-  <main id="main-content" class="min-w-0 bg-white p-5 rounded-md scroll-smooth">
-   <Breadcrumbs items={[{label:obra,href:workPath(lang,obra)},{label:data.titulo_libro,href:workPath(lang,obra,libro)},{label:title.rubrica}]} />
-   <h1 class="mb-6 text-4xl font-semibold tracking-tight">{title.rubrica}</h1>
-   {notice && <p role="note" class="mb-6 rounded-md bg-zinc-100 p-3 text-sm" data-translation-notice>{ui.labels[lang].translation}</p>}
-   <article lang={notice?'la':undefined} class="prose prose-zinc max-w-none overflow-y-auto scroll-smooth">
-    {title.fragmentos.map((f:any)=><section id={f.id} class="scroll-mt-24 border-t border-gray-400 py-3"><h2 class="font-bold">{f.id}</h2>{f.inscriptio&&<p class="font-semibold">{f.inscriptio}</p>}{f.parrafos.map((p:string)=><p class="mb-3 text-justify">{p}</p>)}</section>)}
-   </article>
-   <nav class="mt-8 flex justify-between text-sm">{previous?<a href={previous.href}>← {ui.labels[lang].previous}: {previous.rubrica}</a>:<span/>}{next&&<a href={next.href}>{ui.labels[lang].next}: {next.rubrica} →</a>}</nav>
-   <p class="mt-8 text-xs text-zinc-500">{data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a></p>
-  </main>
- </div>
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 md:grid-cols-[260px_minmax(0,1fr)]">
+    <aside class="bg-white p-5 rounded-md">
+      <BookMenu lang={lang} obra={obra} libro={libro} />
+    </aside>
+    <main
+      id="main-content"
+      class="min-w-0 bg-white p-5 rounded-md scroll-smooth"
+    >
+      <Breadcrumbs
+        items={[
+          { label: obra, href: workPath(lang, obra) },
+          { label: data.titulo_libro, href: workPath(lang, obra, libro) },
+          { label: title.rubrica },
+        ]}
+      />
+      <h1 class="mb-6 text-4xl font-semibold tracking-tight">
+        {title.rubrica}
+      </h1>
+      {notice && (
+        <p
+          role="note"
+          class="mb-6 rounded-md bg-zinc-100 p-3 text-sm"
+          data-translation-notice
+        >
+          {ui.labels[lang].translation}
+        </p>
+      )}
+      <article
+        lang={notice ? "la" : undefined}
+        class="prose prose-zinc max-w-none overflow-y-auto scroll-smooth"
+      >
+        {title.fragmentos.map((f: any) => (
+          <section id={f.id} class="scroll-mt-24 border-t border-gray-400 py-3">
+            <h2 class="font-bold">{f.id}</h2>
+            {f.inscriptio && <p class="font-semibold">{f.inscriptio}</p>}
+            {f.parrafos.map((p: string) => (
+              <p class="mb-3 text-justify">{p}</p>
+            ))}
+          </section>
+        ))}
+      </article>
+      <nav class="mt-8 flex justify-between text-sm">
+        {previous ? (
+          <a href={previous.href}>
+            ← {ui.labels[lang].previous}: {previous.rubrica}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <a href={next.href}>
+            {ui.labels[lang].next}: {next.rubrica} →
+          </a>
+        )}
+      </nav>
+      <p class="mt-8 text-xs text-zinc-500">
+        {data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a>
+      </p>
+    </main>
+  </div>
 </BaseLayout>

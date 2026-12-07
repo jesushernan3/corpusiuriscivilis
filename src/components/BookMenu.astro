@@ -1,22 +1,85 @@
 ---
-import { getCollection } from 'astro:content';
-import { ui, type Lang } from '../i18n/ui';
-import { bookSlugs, bookName, type Obra, workPath } from '../i18n/routes';
-interface Props { lang: Lang; obra: Obra; libro?: string; }
+import { getCollection } from "astro:content";
+import { ui, type Lang } from "../i18n/ui";
+import { bookSlugs, bookName, type Obra, workPath } from "../i18n/routes";
+interface Props {
+  lang: Lang;
+  obra: Obra;
+  libro?: string;
+}
 const { lang, obra, libro } = Astro.props;
-const entries = await getCollection('corpus');
-const loaded = new Set(entries.filter(e => e.data.obra === obra).map(e => e.data.libro));
-const initiallyVisible: Record<Obra, number> = {codex:9,digesto:19,instituciones:4,novelas:6};
-const books = bookSlugs[obra].filter(b => !/^\d+$/.test(b) || Number(b) <= initiallyVisible[obra] || loaded.has(b));
-const base = 'flex items-start rounded-md px-3 py-2 text-sm transition';
-const active = 'bg-zinc-100 text-zinc-900 font-medium';
-const inactive = 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900';
-const long = books.filter(b => bookName(b,lang,obra).length >= 15);
-const short = books.filter(b => bookName(b,lang,obra).length < 15);
+const entries = await getCollection("corpus");
+const loaded = new Set(
+  entries.filter((e) => e.data.obra === obra).map((e) => e.data.libro),
+);
+const initiallyVisible: Record<Obra, number> = {
+  codex: 9,
+  digesto: 19,
+  instituciones: 4,
+  novelas: 6,
+};
+const books = bookSlugs[obra].filter(
+  (b) =>
+    !/^\d+$/.test(b) || Number(b) <= initiallyVisible[obra] || loaded.has(b),
+);
+const base = "flex items-start rounded-md px-3 py-2 text-sm transition";
+const active = "bg-zinc-100 text-zinc-900 font-medium";
+const inactive = "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900";
+const long = books.filter((b) => bookName(b, lang, obra).length >= 15);
+const short = books.filter((b) => bookName(b, lang, obra).length < 15);
 const available = (b: string) => loaded.has(b);
 ---
+
 <nav class="mt-3 space-y-4">
-  <a href={workPath(lang,obra)} class:list={[base,'w-full justify-between',!libro?active:inactive]}>{ui.labels[lang].introduction}</a>
-  {long.length > 0 && <div class="space-y-1">{long.map(b => available(b) ? <a href={workPath(lang,obra,b)} class:list={[base,'w-full justify-between',b===libro?active:inactive]}><span class="whitespace-normal break-words leading-relaxed">{bookName(b,lang,obra)}</span>{b===libro&&<span class="text-xs text-zinc-400">•</span>}</a> : <span class:list={[base,'w-full justify-between','text-zinc-500']}><span class="whitespace-normal break-words leading-relaxed">{bookName(b,lang,obra)}</span></span>)}</div>}
-  {short.length > 0 && <div class="flex flex-wrap gap-2 pt-2 border-t border-zinc-200">{short.map(b => available(b) ? <a href={workPath(lang,obra,b)} class:list={[base,'w-fit',b===libro?active:inactive]}>{bookName(b,lang,obra)}</a> : <span class:list={[base,'w-fit','text-zinc-500']}>{bookName(b,lang,obra)}</span>)}</div>}
+  <a
+    href={workPath(lang, obra)}
+    class:list={[base, "w-full justify-between", !libro ? active : inactive]}
+  >
+    {ui.labels[lang].introduction}
+  </a>
+  {long.length > 0 && (
+    <div class="space-y-1">
+      {long.map((b) =>
+        available(b) ? (
+          <a
+            href={workPath(lang, obra, b)}
+            class:list={[
+              base,
+              "w-full justify-between",
+              b === libro ? active : inactive,
+            ]}
+          >
+            <span class="whitespace-normal break-words leading-relaxed">
+              {bookName(b, lang, obra)}
+            </span>
+            {b === libro && <span class="text-xs text-zinc-400">•</span>}
+          </a>
+        ) : (
+          <span class:list={[base, "w-full justify-between", "text-zinc-500"]}>
+            <span class="whitespace-normal break-words leading-relaxed">
+              {bookName(b, lang, obra)}
+            </span>
+          </span>
+        ),
+      )}
+    </div>
+  )}
+  {short.length > 0 && (
+    <div class="flex flex-wrap gap-2 pt-2 border-t border-zinc-200">
+      {short.map((b) =>
+        available(b) ? (
+          <a
+            href={workPath(lang, obra, b)}
+            class:list={[base, "w-fit", b === libro ? active : inactive]}
+          >
+            {bookName(b, lang, obra)}
+          </a>
+        ) : (
+          <span class:list={[base, "w-fit", "text-zinc-500"]}>
+            {bookName(b, lang, obra)}
+          </span>
+        ),
+      )}
+    </div>
+  )}
 </nav>

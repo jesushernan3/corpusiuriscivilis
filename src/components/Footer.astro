@@ -1,20 +1,79 @@
 ---
-import { ui, type Lang } from '../i18n/ui';
-import { fixedSlug } from '../i18n/routes';
-interface Props { lang: Lang; }
+import { ui, type Lang } from "../i18n/ui";
+import { fixedSlug } from "../i18n/routes";
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const t = ui.footer[lang];
 ---
+
 <footer class="border-t border-zinc-200 bg-white">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div class="grid grid-cols-1 gap-10 py-12 md:grid-cols-3">
-      <div><div class="text-sm font-semibold text-zinc-900">Corpus Iuris Civilis</div><p class="mt-3 text-sm leading-relaxed text-zinc-600">{t.description}</p></div>
-      <div><div class="text-xs font-medium uppercase tracking-wider text-zinc-500">{t.sections}</div><nav class="mt-4 flex flex-col gap-2 text-sm">{['codex','digesto','instituciones','novelas'].map(o => <a href={'/'+lang+'/'+o+'/'}>{o === 'codex' ? 'Codex' : o === 'digesto' ? 'Digesto' : o === 'instituciones' ? 'Instituciones' : 'Novelas'}</a>)}</nav></div>
-      <div><div class="text-xs font-medium uppercase tracking-wider text-zinc-500">{t.resources}</div><nav class="mt-4 flex flex-col space-y-2 text-sm"><a class="text-zinc-600 hover:text-zinc-900" href="https://droitromain.univ-grenoble-alpes.fr/corpjurciv.htm" target="_blank" rel="noreferrer">{ui.labels[lang].source}</a><a href={'/'+lang+'/'+fixedSlug('about',lang)+'/'}>{t.about}</a><a href={'/'+lang+'/'+fixedSlug('contact',lang)+'/'}>{t.contact}</a></nav></div>
+      <div>
+        <div class="text-sm font-semibold text-zinc-900">
+          Corpus Iuris Civilis
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+          {t.description}
+        </p>
+      </div>
+      <div>
+        <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">
+          {t.sections}
+        </div>
+        <nav class="mt-4 flex flex-col gap-2 text-sm">
+          {["codex", "digesto", "instituciones", "novelas"].map((o) => (
+            <a href={"/" + lang + "/" + o + "/"}>
+              {o === "codex"
+                ? "Codex"
+                : o === "digesto"
+                  ? "Digesto"
+                  : o === "instituciones"
+                    ? "Instituciones"
+                    : "Novelas"}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div>
+        <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">
+          {t.resources}
+        </div>
+        <nav class="mt-4 flex flex-col space-y-2 text-sm">
+          <a
+            class="text-zinc-600 hover:text-zinc-900"
+            href="https://droitromain.univ-grenoble-alpes.fr/corpjurciv.htm"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {ui.labels[lang].source}
+          </a>
+          <a href={"/" + lang + "/" + fixedSlug("about", lang) + "/"}>
+            {t.about}
+          </a>
+          <a href={"/" + lang + "/" + fixedSlug("contact", lang) + "/"}>
+            {t.contact}
+          </a>
+        </nav>
+      </div>
     </div>
     <div class="flex flex-col gap-3 border-t border-zinc-200 py-4 text-xs text-zinc-500 md:flex-row md:items-center md:justify-between">
-      <div>℄ Copyleft {new Date().getFullYear()} Corpus Iuris Civilis. {t.rights}</div>
-      <div class="flex flex-wrap gap-x-4 gap-y-2"><a href={'/'+lang+'/'+fixedSlug('terms',lang)+'/'}>{t.terms}</a><a href={'/'+lang+'/'+fixedSlug('privacy',lang)+'/'}>{t.privacy}</a><a href={'/'+lang+'/'+fixedSlug('licenses',lang)+'/'}>{t.licenses}</a></div>
+      <div>
+        ℄ Copyleft {new Date().getFullYear()} Corpus Iuris Civilis. {t.rights}
+      </div>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href={"/" + lang + "/" + fixedSlug("terms", lang) + "/"}>
+          {t.terms}
+        </a>
+        <a href={"/" + lang + "/" + fixedSlug("privacy", lang) + "/"}>
+          {t.privacy}
+        </a>
+        <a href={"/" + lang + "/" + fixedSlug("licenses", lang) + "/"}>
+          {t.licenses}
+        </a>
+      </div>
     </div>
   </div>
 </footer>

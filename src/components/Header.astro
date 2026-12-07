@@ -1,14 +1,20 @@
 ---
-import LanguageSwitcher from './LanguageSwitcher.astro';
-import type { Lang } from '../i18n/ui';
-import { obras } from '../i18n/routes';
-interface Props { lang: Lang; path: string; }
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import type { Lang } from "../i18n/ui";
+import { obras } from "../i18n/routes";
+interface Props {
+  lang: Lang;
+  path: string;
+}
 const { lang, path } = Astro.props;
 ---
+
 <header class="border-b border-zinc-200 bg-white">
   <div class="mx-auto max-w-7xl px-4 py-8 md:px-6">
-    <a href={'/'+lang+'/'}>
-      <div class="text-4xl font-semibold tracking-tight text-zinc-900">CORPUS IURIS CIVILIS</div>
+    <a href={"/" + lang + "/"}>
+      <div class="text-4xl font-semibold tracking-tight text-zinc-900">
+        CORPUS IURIS CIVILIS
+      </div>
       <p class="mt-1 text-sm text-zinc-500">Cuerpo de derecho civil</p>
     </a>
   </div>
@@ -16,7 +22,25 @@ const { lang, path } = Astro.props;
 <div class="sticky top-0 z-50 border-b border-zinc-200 bg-white/98 backdrop-blur supports-[backdrop-filter]:bg-white/95">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mx-auto max-w-7xl px-4 md:px-6">
     <nav class="flex h-12 justify-center items-center gap-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-      {obras.map(obra => <a class:list={['text-sm transition-colors', path.startsWith('/'+lang+'/'+obra+'/') ? 'text-zinc-900 font-medium' : 'text-zinc-600 hover:text-zinc-900']} href={'/'+lang+'/'+obra+'/'}>{obra === 'codex' ? 'Codex' : obra === 'digesto' ? 'Digesto' : obra === 'instituciones' ? 'Instituciones' : 'Novelas'}</a>)}
+      {obras.map((obra) => (
+        <a
+          class:list={[
+            "text-sm transition-colors",
+            path.startsWith("/" + lang + "/" + obra + "/")
+              ? "text-zinc-900 font-medium"
+              : "text-zinc-600 hover:text-zinc-900",
+          ]}
+          href={"/" + lang + "/" + obra + "/"}
+        >
+          {obra === "codex"
+            ? "Codex"
+            : obra === "digesto"
+              ? "Digesto"
+              : obra === "instituciones"
+                ? "Instituciones"
+                : "Novelas"}
+        </a>
+      ))}
     </nav>
     <LanguageSwitcher lang={lang} path={path} />
   </div>

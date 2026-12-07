@@ -6,11 +6,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "verify": "node scripts/verify-build.mjs"
+    "verify": "node scripts/verify-build.mjs",
+    "format": "prettier --write \"src/**/*.{astro,ts,mjs}\" \"scripts/**/*.{astro,ts,mjs}\""
   },
   "dependencies": {
-    "astro": "^7.0.0",
     "@tailwindcss/vite": "^4.2.1",
+    "astro": "^7.0.0",
     "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }
