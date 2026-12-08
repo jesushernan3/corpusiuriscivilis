@@ -78,3 +78,21 @@ Formato de cada entrada: `## CICxx · Nombre — fecha`, luego **Estado**, **Arc
 **Verificación:** `pnpm install --frozen-lockfile` pasó; `pnpm build` generó 4632 páginas y un sitemap con 4627 URLs publicables; `pnpm verify` pasó, incluida la comprobación de que las URLs y alternates del sitemap existen en `dist/`. Se confirmó que `dist/.htaccess`, `dist/robots.txt`, `dist/sitemap-index.xml` y `dist/sitemap-0.xml` existen. Revisión manual del YAML sin errores evidentes: `actionlint` no está instalado. Docker y Apache no están disponibles en este equipo, así que `.htaccess` queda pendiente de la prueba HTTP en vivo después del push. Tras el merge, `.gitignore` excluye `dist/` en `master` y el árbol está limpio.
 
 **Desvíos o dudas:** el workflow aún no se ejecutó y no se hicieron pruebas `curl -I` contra el sitio publicado; esas verificaciones dependen del push de Hernán. La carpeta FTPS la define `FTP_SERVER_DIR` en los secretos de GitHub, según la tarea.
+
+## CIC06 · Lectura y navegación — 2026-12-08
+
+**Estado:** terminada en `tarea/CIC06`, integrada localmente en `master` con merge sin fast-forward. Sin push ni deploy; Hernán publicará con el push a `master`.
+
+**Implementación:** Source Serif 4 variable, autohospedada en latin y latin-ext normal e itálica, solo para el corpus; cuerpo de 18 px, interlínea 1,7, ancho máximo 66ch, alineación izquierda y división silábica. Fragmentos sin borde grueso, número enlazado en el margen de escritorio y botón delegado para copiar cita; los avisos de la fuente siguen en sans gris. Encabezado fijo compacto, subtítulo en la portada, índice lateral con títulos activos y libros plegados, y diálogo nativo en móvil. El menú se mueve al diálogo al abrirlo, por lo que conserva el mismo contenido sin duplicar miles de enlaces en el HTML. Las Novelas separan los capítulos con línea fina. El título y las migas del libro usan `bookName` (Libro, Liber, Book).
+
+**Rúbricas verificadas contra Grenoble:** se corrigieron las dos erratas previstas (`Constitutio Deo auctore`, `Constitutio Tanta`) y además `summa` (`De Iustiniano codice confirmando`), `cordi` (mayúscula en `Iustiniani`) e `imperatoriam` (sin el prefijo espurio `Libro`). `haec` y `omnem` ya coincidían. Los identificadores de las constituciones introductorias no contienen subdivisión clara: la cita usa el nombre de la constitución, sin inventar un `pr.`. No se modificó ningún JSON del corpus.
+
+**Workflow:** se actualizaron solo las cuatro acciones indicadas: `actions/checkout@v7`, `pnpm/action-setup@v6`, `actions/setup-node@v7` y `SamKirkland/FTP-Deploy-Action@v4.4.0`. Las releases y los `action.yml` oficiales confirman que las cuatro ejecutan Node 24.
+
+**Verificación:** `pnpm build` generó 4.632 páginas y `pnpm verify` pasó. Playwright a 390×844 encontró H1 e inicio del primer párrafo en el primer viewport: D. 2.4 (212 y 391 px), C. 1.1 en inglés (460 y 512 px), Nov. 1 en latín (212 y 264 px). A 1440×900, el cuerpo mide 628 px (66ch) y está alineado a la izquierda; el número queda fuera de su columna. El título activo de D. 50.17 y C. 10.78 quedó visible en el lateral sin desplazar el documento (`scrollY=0`). El diálogo abrió y cerró con Esc y devolvió el foco; Enter sobre el primer enlace navegó al título D. 2.1. El portapapeles devolvió exactamente `D. 2.4.10 — https://corpusiuriscivilis.crmode.com/es/digesto/2/4/#2.4.10`.
+
+**Lighthouse móvil (tres corridas sin tareas pesadas en paralelo, rendimiento/accesibilidad):** `/es/digesto/2/4/`: 97/100, 97/100, 99/100. `/es/`: 100/100, 100/100, 98/100. Informes JSON en `C:\Users\Asus\AppData\Local\Temp\cic06-captures-20261208\lh-*.json`.
+
+**Tamaños:** CSS generado en `master`: 20.916 bytes; CSS final: 23.942 bytes, incremento de 3.026 bytes (límite: 15 KB). No hay archivos `.js` en `dist/_astro`; el JavaScript inline propio suma 1.616 bytes como máximo en las plantillas de lectura verificadas (inicio: 470; obra/libro: 1.146).
+
+**Capturas fuera del repo:** `C:\Users\Asus\AppData\Local\Temp\cic06-captures-20261208\`. Para cada ruta `/es/`, `/es/digesto/2/4/` y `/en/novelas/1/` se guardaron `before-` y `after-` con los nombres `es-home`, `es-digesto-2-4`, `en-novelas-1` y sufijos `-390.png` y `-1440.png`. `.cache/` y `dist/` quedaron fuera del commit.

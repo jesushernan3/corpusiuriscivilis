@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
-import BookMenu from "../../../../components/BookMenu.astro";
+import ReadingSidebar from "../../../../components/ReadingSidebar.astro";
+import CorpusFragment from "../../../../components/CorpusFragment.astro";
+import CitationStatus from "../../../../components/CitationStatus.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import { ui, type Lang } from "../../../../i18n/ui";
 import {
@@ -8,6 +10,7 @@ import {
   type Obra,
   workPath,
   workLabels,
+  bookName,
 } from "../../../../i18n/routes";
 import {
   corpusBooks,
@@ -92,23 +95,27 @@ const notice = lang !== textLang;
 const directText = obra === "novelas" || !/^\d+$/.test(libro);
 ---
 
-<BaseLayout lang={lang} title={data.titulo_libro}>
-  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 md:grid-cols-[260px_minmax(0,1fr)]">
-    <aside class="bg-white p-5 rounded-md">
-      <BookMenu lang={lang} obra={obra} libro={libro} />
-    </aside>
-    <main
-      id="main-content"
-      class="min-w-0 bg-white p-5 rounded-md scroll-smooth"
-    >
+<BaseLayout
+  lang={lang}
+  title={bookName(libro, lang, obra)}
+  preloadSerif={directText}
+>
+  <div class="mx-auto grid max-w-7xl gap-5 px-4 py-4 md:grid-cols-[260px_minmax(0,1fr)] md:py-6">
+    <ReadingSidebar
+      lang={lang}
+      obra={obra}
+      libro={libro}
+      titulos={data.titulos}
+    />
+    <main id="main-content" class="min-w-0 bg-white p-4 rounded-md md:p-6">
       <Breadcrumbs
         items={[
           { label: workLabels[lang][obra], href: workPath(lang, obra) },
-          { label: data.titulo_libro },
+          { label: bookName(libro, lang, obra) },
         ]}
       />
-      <h1 class="mb-6 text-4xl font-semibold tracking-tight">
-        {data.titulo_libro}
+      <h1 class="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
+        {bookName(libro, lang, obra)}
       </h1>
       {notice && (
         <p
@@ -120,57 +127,31 @@ const directText = obra === "novelas" || !/^\d+$/.test(libro);
         </p>
       )}
       {directText ? (
-        <article
-          lang={notice ? "la" : undefined}
-          class="prose prose-zinc max-w-none overflow-y-auto scroll-smooth"
-        >
+        <article lang={notice ? "la" : undefined} class="corpus-text">
           {data.titulos
             .filter((t: any) => t.bloque)
             .map((t: any) => (
-              <section>
-                <p role="note" class="mb-4 italic text-zinc-500">
+              <section class="corpus-block">
+                <p role="note" class="corpus-notice">
                   {ui.labels[lang].scottUndivided}
                 </p>
                 {t.parrafos?.map((p: string) => (
-                  <p class="mb-3 text-justify">{p}</p>
+                  <p>{p}</p>
                 ))}
               </section>
             ))}
           {data.titulos
             .flatMap((t: any) => t.fragmentos)
-            .map((f: any) => (
-              <section
-                id={f.id}
-                lang={f.textLang === "la" ? "la" : undefined}
-                class="scroll-mt-24 border-t border-gray-400 py-3"
-              >
-                <h2 class="font-bold">{f.id}</h2>
-                {f.notTranslated && (
-                  <p
-                    data-translation-notice
-                    class="text-sm italic text-zinc-500"
-                  >
-                    {ui.labels[lang].notTranslatedByScott}
-                  </p>
-                )}
-                {!f.parrafos.length && (
-                  <p class="italic text-zinc-500">
-                    {ui.labels[lang].noSourceText}
-                  </p>
-                )}
-                {f.inscriptio && <p class="font-semibold">{f.inscriptio}</p>}
-                {f.parrafos.map((p: string) => (
-                  <p
-                    class:list={[
-                      "mb-3 text-justify",
-                      f.marcador && "italic text-zinc-500",
-                    ]}
-                  >
-                    {p}
-                  </p>
-                ))}
-              </section>
+            .map((f: any, i: number) => (
+              <CorpusFragment
+                f={f}
+                lang={lang}
+                obra={obra}
+                libro={libro}
+                separator={obra === "novelas" && i > 0}
+              />
             ))}
+          <CitationStatus lang={lang} />
         </article>
       ) : (
         <nav lang={notice ? "la" : undefined} class="space-y-3">

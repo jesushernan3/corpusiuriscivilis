@@ -1,5 +1,158 @@
 @import "tailwindcss";
-html { scroll-behavior: smooth; }
-h2, h3, h4 { scroll-margin-top: 96px; }
-#main-content { scroll-margin-top: 88px; }
-@media (min-width: 768px) { #main-content { scroll-margin-top: 96px; } }
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-wght-italic.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+html {
+  scroll-behavior: smooth;
+}
+h2,
+h3,
+h4,
+[id] {
+  scroll-margin-top: 116px;
+}
+@media (min-width: 768px) {
+  h2,
+  h3,
+  h4,
+  [id] {
+    scroll-margin-top: 72px;
+  }
+}
+.reading-sidebar {
+  position: sticky;
+  top: 4.5rem;
+  align-self: start;
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+}
+.index-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 26rem);
+  max-height: 90vh;
+}
+.corpus-text {
+  max-width: 66ch;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-align: left;
+  hyphens: auto;
+}
+.corpus-text p {
+  margin: 0 0 1rem;
+}
+.corpus-block {
+  margin: 1.5rem 0 2rem;
+}
+.fragment {
+  position: relative;
+  margin-top: 1.75rem;
+}
+.fragment-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  font:
+    400 0.8rem/1.4 Arial,
+    sans-serif;
+  color: #71717a;
+}
+.fragment-number {
+  font-variant-numeric: tabular-nums;
+  color: #71717a;
+}
+.fragment-number:hover {
+  text-decoration: underline;
+}
+.copy-citation {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.25rem;
+  padding: 0.2rem;
+  color: #a1a1aa;
+}
+.copy-citation:focus-visible {
+  outline: 2px solid #18181b;
+}
+@media (hover: hover) {
+  .copy-citation {
+    opacity: 0;
+  }
+  .fragment:hover .copy-citation,
+  .fragment:focus-within .copy-citation {
+    opacity: 1;
+  }
+}
+@media (min-width: 768px) {
+  .fragment-head {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    top: 0.2rem;
+    width: 4rem;
+    justify-content: flex-end;
+  }
+}
+.corpus-inscriptio {
+  color: #52525b;
+  font-weight: 400;
+  font-style: italic;
+}
+.corpus-notice {
+  font:
+    italic 0.875rem/1.5 Arial,
+    sans-serif;
+  color: #71717a;
+}
+.title-separator {
+  border-top: 1px solid #e4e4e7;
+  padding-top: 1.5rem;
+}

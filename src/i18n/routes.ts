@@ -57,16 +57,16 @@ export const bookSlugs: Record<Obra, string[]> = {
 const introNames: Partial<Record<Obra, Record<string, string>>> = {
   codex: {
     haec: "De novo codice componendo",
-    summa: "De confirmando codice",
-    cordi: "De emendatione codicis iustiniani et secunda eius editione",
+    summa: "De Iustiniano codice confirmando",
+    cordi: "De emendatione codicis Iustiniani et secunda eius editione",
   },
   digesto: {
-    "deo-auctore": "Constituio Deo auctorevre",
+    "deo-auctore": "Constitutio Deo auctore",
     omnem: "Constitutio Omnem",
-    tanta: "Consititutio Tanta",
+    tanta: "Constitutio Tanta",
   },
   instituciones: {
-    imperatoriam: "Libro Prooemium de confirmatione Institutionum",
+    imperatoriam: "Prooemium de confirmatione Institutionum",
   },
 };
 function roman(n: number) {
@@ -92,7 +92,10 @@ function roman(n: number) {
 export function bookName(libro: string, lang: Lang, obra: Obra) {
   if (introNames[obra]?.[libro]) return introNames[obra]![libro];
   if (/^\d+$/.test(libro))
-    return (lang === "es" ? "Libro " : "Book ") + roman(Number(libro));
+    return (
+      (lang === "es" ? "Libro " : lang === "la" ? "Liber " : "Book ") +
+      roman(Number(libro))
+    );
   return libro;
 }
 
