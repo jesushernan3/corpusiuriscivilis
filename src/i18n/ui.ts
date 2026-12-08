@@ -224,6 +224,12 @@ export const ui = {
   },
   labels: {
     es: {
+      index: "Índice",
+      otherBooks: "Otros libros",
+      works: "Obras",
+      closeIndex: "Cerrar índice",
+      copyCitation: "Copiar cita",
+      citationCopied: "Cita copiada",
       introduction: "Introducción",
       backToTop: "Volver arriba",
       source: "Fuente / Referencia",
@@ -239,6 +245,12 @@ export const ui = {
         "Traducción en curso. Se muestra el texto original en latín.",
     },
     la: {
+      index: "Index",
+      otherBooks: "Alii libri",
+      works: "Opera",
+      closeIndex: "Indicem claudere",
+      copyCitation: "Citationem exscribe",
+      citationCopied: "Citatio exscripta",
       introduction: "Introductio",
       backToTop: "Back to top",
       source: "Fuente / Referencia",
@@ -252,6 +264,12 @@ export const ui = {
       translation: "Translation in progress. The original Latin text is shown.",
     },
     en: {
+      index: "Index",
+      otherBooks: "Other books",
+      works: "Works",
+      closeIndex: "Close index",
+      copyCitation: "Copy citation",
+      citationCopied: "Citation copied",
       introduction: "Introduction",
       backToTop: "Back to top",
       source: "Fuente / Referencia",

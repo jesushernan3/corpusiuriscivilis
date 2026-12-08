@@ -9,7 +9,7 @@ interface Props {
 const { lang, path, alternatePaths } = Astro.props;
 ---
 
-<div class="flex shrink-0 items-center justify-center gap-1 border-t border-zinc-200 bg-white px-2 py-2 sm:ml-auto sm:border-l sm:border-t-0 sm:py-0">
+<div class="flex shrink-0 items-center justify-center gap-1">
   {langs.map((l) => (
     <a
       href={alternatePaths?.[l] ?? switchPath(path, l)}

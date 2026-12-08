@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import BookMenu from "../../../components/BookMenu.astro";
+import ReadingSidebar from "../../../components/ReadingSidebar.astro";
 import { ui, type Lang } from "../../../i18n/ui";
 import {
   langs,
@@ -36,10 +36,8 @@ const title = category?.title ?? fixedContent?.title ?? "";
 
 <BaseLayout lang={lang} title={title}>
   {isObra && obra ? (
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 md:grid-cols-[260px_minmax(0,1fr)]">
-      <aside class="bg-white p-5 rounded-md">
-        <BookMenu lang={lang} obra={obra} />
-      </aside>
+    <div class="mx-auto grid max-w-7xl gap-5 px-4 py-4 md:grid-cols-[260px_minmax(0,1fr)] md:py-6">
+      <ReadingSidebar lang={lang} obra={obra} />
       <main class="min-w-0 bg-white p-5 rounded-md">
         <article
           id="main-content"

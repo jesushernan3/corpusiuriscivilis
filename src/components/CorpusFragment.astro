@@ -1,0 +1,72 @@
+---
+import { ui, type Lang } from "../i18n/ui";
+import type { Obra } from "../i18n/routes";
+interface Props {
+  f: any;
+  lang: Lang;
+  obra: Obra;
+  libro: string;
+  titulo?: string;
+  separator?: boolean;
+}
+const { f, lang, obra, libro, titulo, separator = false } = Astro.props;
+const citation =
+  obra === "digesto"
+    ? /^\d/.test(libro)
+      ? `D. ${f.id}`
+      : `Const. ${libro === "tanta" ? "Tanta" : libro === "omnem" ? "Omnem" : "Deo auctore"}`
+    : obra === "codex"
+      ? /^\d/.test(libro)
+        ? `C. ${f.id}`
+        : `Const. ${libro}`
+      : obra === "instituciones"
+        ? `Inst. ${f.id}`
+        : `Nov. ${f.id}`;
+const path = `/${lang}/${obra}/${libro}/${titulo ? `${titulo}/` : ""}`;
+const copyText = `${citation} — ${new URL(`${path}#${f.id}`, Astro.site).href}`;
+---
+
+<section
+  id={f.id}
+  lang={f.textLang === "la" ? "la" : undefined}
+  class:list={["fragment", separator && "title-separator"]}
+>
+  <div class="fragment-head">
+    <a href={`#${f.id}`} class="fragment-number">
+      {f.id}
+    </a>
+    <button
+      type="button"
+      class="copy-citation"
+      data-citation={copyText}
+      aria-label={ui.labels[lang].copyCitation}
+      title={ui.labels[lang].copyCitation}
+    >
+      <svg
+        aria-hidden="true"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      >
+        <rect x="8" y="8" width="12" height="12" rx="2" />
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+      </svg>
+      <span class="sr-only">{ui.labels[lang].copyCitation}</span>
+    </button>
+  </div>
+  {f.notTranslated && (
+    <p data-translation-notice class="corpus-notice">
+      {ui.labels[lang].notTranslatedByScott}
+    </p>
+  )}
+  {!f.parrafos.length && (
+    <p class="corpus-notice">{ui.labels[lang].noSourceText}</p>
+  )}
+  {f.inscriptio && <p class="corpus-inscriptio">{f.inscriptio}</p>}
+  {f.parrafos.map((p: string) => (
+    <p class:list={[f.marcador && "corpus-notice"]}>{p}</p>
+  ))}
+</section>
