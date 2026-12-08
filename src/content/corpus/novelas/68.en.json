@@ -1,0 +1,39 @@
+{
+  "obra": "novelas",
+  "libro": "68",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N68_Scott.htm"
+  },
+  "titulo_libro": "68",
+  "titulos": [
+    {
+      "id": "68",
+      "rubrica": "Novel 68",
+      "fragmentos": [
+        {
+          "id": "68.praefatio",
+          "parrafos": [
+            "We are aware that a Constitution of Leo, of pious memory, has been enacted with reference to persons who contract second marriages, whether they be men or women, by whose provisions the nuptial property of the first marriage is carefully preserved for the issue of the same, and stipulates that the parent shall only be entitled to the usufruct of it; but the said constitution, while reserving the ownership of the property for the children, directs that if all the children or grandchildren should die without leaving any survivor, through whom the parent who has married a second time may be deprived of said property, then the ownership of it shall be reunited with the usufruct of which the parent already has the enjoyment."
+          ]
+        },
+        {
+          "id": "68.1",
+          "parrafos": [
+            "We have recently amended this constitution by enacting other provisions, being desirous that the heirs of deceased children or grandchildren, whether they be relatives or strangers, shall receive some benefit from their appointment, and acquire, by the right of ownership, whatever would be obtained by the surviving parents because of the death of the children, in accordance with the terms of the agreement where there are no survivors; but that the residue shall go to the heirs of the deceased children or grandchildren, without any change being made by Us with reference to the usufruct.",
+            "(1) We wish this constitution to take effect now and for all time, except Where the children have died before it was promulgated. For when the property obtained by marriage has, through the death of the children, entirely come into the hands of the parent who has married a second time, and this occurred before the law was enacted by Us, the latter will have no force, and will only become operative in cases to which the Constitution of Leo is applicable. Hence parents who have married a second time will, under such circumstances, solely be entitled to what they would have acquired by the death of their children or grandchildren; but if any property should have passed into the hands of a third party, they can recover it under the law which applies to owners. Thus, by briefly recapitulating these laws, We resolve any doubts to which they may have given rise, in order that We may no longer be annoyed with such matters; and, returning to the subject by a general law, We dispose of all difficulties; desiring the legislation which preceded that introduced by Us to remain applicable to such preceding cases as are entitled to its benefit."
+          ]
+        },
+        {
+          "id": "68.epilogus",
+          "parrafos": [
+            "Your Excellency will take measures to have this law communicated to all persons by means of suitable proclamations and notices.",
+            "Given on the eighth of the Kalends of June, during the twelfth year of the reign of Justinian, and the Consulate of John."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "obra": "novelas",
+  "libro": "104",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N104_Scott.htm"
+  },
+  "titulo_libro": "104",
+  "titulos": [
+    {
+      "id": "104",
+      "rubrica": "Novel 104",
+      "fragmentos": [
+        {
+          "id": "104.1",
+          "parrafos": [
+            "The Epitome of the One Hundred and Fourth Novel is partly taken from Haloander, and partly from Julianus.",
+            "Sicily shall have a Praetor who will be entrusted with the administration of civil matters, and have charge of the military establishment.",
+            "(2) The collection of the public taxes of Sicily shall not be one of the duties of the Praetor, but shall devolve upon the Count of the Patrimony of Italy.",
+            "(3) Appeals from Sicily to this Capital shall be heard by the Most Excellent Quaestor; and decrees of the defenders of the city or of the municipal magistrates shall be confirmed by this illustrious dignitary, whenever this is necessary."
+          ]
+        }
+      ]
+    }
+  ]
+}

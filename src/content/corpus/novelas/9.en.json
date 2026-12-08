@@ -1,0 +1,25 @@
+{
+  "obra": "novelas",
+  "libro": "9",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N9_Scott.htm"
+  },
+  "titulo_libro": "9",
+  "titulos": [
+    {
+      "id": "9",
+      "rubrica": "Novel 9",
+      "fragmentos": [
+        {
+          "id": "9.1",
+          "parrafos": [
+            "As soon as Your Holiness has received the present law, which We have dedicated to God, you will place it among the sacred utensils; and We shall see that it is executed, and that all ecclesiastical possessions remain inviolate."
+          ]
+        }
+      ]
+    }
+  ]
+}

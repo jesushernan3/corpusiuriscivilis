@@ -1,0 +1,32 @@
+{
+  "obra": "novelas",
+  "libro": "155",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N155_Scott.htm"
+  },
+  "titulo_libro": "155",
+  "titulos": [
+    {
+      "id": "155",
+      "rubrica": "Novel 155",
+      "fragmentos": [
+        {
+          "id": "155.1",
+          "parrafos": [
+            "Therefore, in consideration of the petition of Martha, We issue the present Pragmatic Sanction, by which We direct that as Our preceding law does not mention women who, after having obtained the guardianship of their children, contract second marriages, Auxentia shall not be allowed to take advantage of it. But, for the aforesaid reasons, and because of the documents under which she obtained the guardianship of her daughter, Martha, she, in conformity to law, swore that she would not contract a second marriage, and as she treated her oath with contempt and married another husband, and, after having had children by him, exacted receipts from her daughter, in order to escape liability, We permit Martha to bring suit for complete restitution against her mother, above all, as she alleges that she has not yet passed the twenty-fifth year of her age, and We forbid the constitution by which We have prohibited children from demanding restitution against their parents, or freedmen from demanding it against their patrons, to be invoked in this instance, because the said constitution is not applicable to women who have obtained the guardianship of their children. And as, on the. other hand, We afterwards promulgated another law, which prohibits parents from accepting the guardianship of their children, unless, at the time of their appointment, they stated in the Bureau of Public Records that they would not leave their wards without proper defence, which law also requires the mother, who is a guardian, to state that she will render her tutelary accounts — a proceeding which renders her responsible for her administration when she desires to appoint another guardian in her stead — it is proper, under all circumstances, that if Martha can prove that the time during which she is allowed to bring a restitutory action has not yet elapsed, she shall enjoy not only the benefit of entire restitution, but also be entitled to any other relief granted by Our laws to minors. For if We desire that children should manifest for their parents the respect, honor, and obedience to which the latter are entitled, We also desire that parents should do nothing to the detriment of their children. Moreover, We do not think that it is consonant with religious duty to entertain contempt for the children of a first marriage, nor that it is proper for mothers, their second husbands, or the issue of a second marriage, to profit by the acquisition of an estate left to children of the first marriage by their father."
+          ]
+        },
+        {
+          "id": "155.epilogus",
+          "parrafos": [
+            "Therefore, Your Glory, along with the Most Blessed Archbishop of the Church of Antioch, will see that the provisions which it has pleased Us to enact by this Imperial Pragmatic Law are executed.",
+            "Given at Constantinople, on the Kalends of February, during the reign of Our Lord the Emperor Justinian, and the Consulate of ...."
+          ]
+        }
+      ]
+    }
+  ]
+}

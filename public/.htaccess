@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^corpusiuriscivilis\.crmode\.com$ [NC]
+  RewriteRule ^(.*)$ https://corpusiuriscivilis.crmode.com/$1 [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://corpusiuriscivilis.crmode.com/$1 [R=301,L]
+  RewriteRule ^$ /es/ [R=301,L]
+</IfModule>
+ErrorDocument 404 /404.html

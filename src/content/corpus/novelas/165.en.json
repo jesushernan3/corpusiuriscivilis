@@ -1,0 +1,25 @@
+{
+  "obra": "novelas",
+  "libro": "165",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N165_Scott.htm"
+  },
+  "titulo_libro": "165",
+  "titulos": [
+    {
+      "id": "165",
+      "rubrica": "Novel 165",
+      "fragmentos": [
+        {
+          "id": "165",
+          "parrafos": [
+            "Our mother has taught Us, etc. The view of the sea, ordinarily limited to a hundred feet, shall not be intercepted by any new work, either in the direct line or transversely; and this the present law, while confirming the Constitution of the Emperor Zeno, adds, by way of interpretation, to a Novel previously promulgated."
+          ]
+        }
+      ]
+    }
+  ]
+}

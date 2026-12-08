@@ -1,0 +1,27 @@
+{
+  "obra": "novelas",
+  "libro": "36",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N36_Scott.htm"
+  },
+  "titulo_libro": "36",
+  "titulos": [
+    {
+      "id": "36",
+      "rubrica": "Novel 36",
+      "fragmentos": [
+        {
+          "id": "36.1",
+          "parrafos": [
+            "(1) Africans can, during the term of five years, recover any property of which they have been deprived in person, or which was taken from their fathers, mothers, grandparents, or their collateral relatives as far as the third degree, provided this is not barred by legal prescription.",
+            "(2) They shall be required to prove their parentage on both sides.",
+            "(3) All Africans are subject to the Roman laws."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "obra": "novelas",
+  "libro": "110",
+  "lang": "en",
+  "estado": "scott",
+  "fuente": {
+    "edicion": "S. P. Scott, The Civil Law, Cincinnati, 1932",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/N110_Scott.htm"
+  },
+  "titulo_libro": "110",
+  "titulos": [
+    {
+      "id": "110",
+      "rubrica": "Novel 110",
+      "fragmentos": [
+        {
+          "id": "110.praefatio",
+          "parrafos": [
+            "We are well aware that We have already enacted a law with reference to money loaned on property transported by sea, which law has been communicated to Your Highness."
+          ]
+        },
+        {
+          "id": "110.1",
+          "parrafos": [
+            "But several applications having subsequently been made to Us, We have learned that this law is not advantageous, and that it is the desire of Your tribunal that it should be rescinded; and We have also been informed that it has been recorded in all the provinces. We now wish to repeal it entirely, and We decree that if it has already been despatched to the different provinces, it shall not be executed there, but shall be considered void. We also decree that, hereafter, cases shall proceed just as if the said law had never been written, and that everything shall be conducted in accordance with the legislation previously enacted by Us on the subject."
+          ]
+        },
+        {
+          "id": "110.epilogus",
+          "parrafos": [
+            "Therefore Your Highness will hasten to carry into effect the provisions contained in this Imperial Law.",
+            "Given at Constantinople, on the sixth of the Kalends of May, during the reign of Our Lord the Emperor Justinian, and the Consulate of Belisarius."
+          ]
+        }
+      ]
+    }
+  ]
+}

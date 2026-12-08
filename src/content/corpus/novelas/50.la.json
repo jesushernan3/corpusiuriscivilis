@@ -1,0 +1,33 @@
+{
+  "obra": "novelas",
+  "libro": "50",
+  "lang": "la",
+  "estado": "original",
+  "fuente": {
+    "edicion": "Schoell–Kroll",
+    "url": "https://droitromain.univ-grenoble-alpes.fr/Corpus/Nov50.htm",
+    "nota": "Text submitted by Dr. Ingo Maier"
+  },
+  "titulo_libro": "50",
+  "titulos": [
+    {
+      "id": "50",
+      "rubrica": "Novella 50",
+      "fragmentos": [
+        {
+          "id": "50.1",
+          "parrafos": [
+            "1. si autem ipse in Mysia et Scythia commoraris, locum implenti tuum in hac felici civitate deferri appellationes, omnino tamen residente eo una cum gloriosissimo nostro quaestore audire negotium secundum talium examinationum schema, et non homines sustinere praedictas difficultates, sed ab eis communiter secundum quod prius a nobis dictum est iudicari, eo quod placuit nobis ita ordinare legem, ut cum plurima et maiori subtilitate et auctoritate negotia exerceantur. 2. Si vero ipse dederis iudicem in memoratis superius provinciis, qui locum optineat tuum in civitate felicissima audiet, secundum quod et gloriosissimis praefectis solitum est. Si vero incohari apud tuam gloriam contingat litem hic forsan inventam, deinde in medio propter militares expensas proficisci, eam sine dilatione compleri apud eum qui tuum optinet locum, sicut eam ipse audiebas. Si autem ab initio non apud gloriosissimos praefectos appellatio ex aliquibus provinciis remittebatur, sed in aliud forum, antiquitatem penitus non novamus."
+          ]
+        },
+        {
+          "id": "50.epilogus",
+          "parrafos": [
+            "<Epilogus> Quae igitur placuerunt nobis et per hanc sacram declarata sunt legem, tua gloria operi effectuique contradere et in perpetuum servare festinet. Dat. kal. Sept. CP. imp. Iustiniani pp. Aug. anno XI. p. c. Belisarii v. c. anno secundo.",
+            "► Sources : Auth. XLIX ; Ep. Theod. 50 ; Ath. 7, 4."
+          ]
+        }
+      ]
+    }
+  ]
+}

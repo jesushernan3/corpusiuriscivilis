@@ -1,0 +1,28 @@
+---
+import type { Lang } from "../i18n/ui";
+import { langs, switchPath } from "../i18n/routes";
+interface Props {
+  lang: Lang;
+  path: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+const { lang, path, alternatePaths } = Astro.props;
+---
+
+<div class="flex shrink-0 items-center justify-center gap-1 border-t border-zinc-200 bg-white px-2 py-2 sm:ml-auto sm:border-l sm:border-t-0 sm:py-0">
+  {langs.map((l) => (
+    <a
+      href={alternatePaths?.[l] ?? switchPath(path, l)}
+      hreflang={l}
+      aria-current={l === lang ? "page" : undefined}
+      class:list={[
+        "rounded-lg px-2.5 py-1.5 text-xs font-medium transition",
+        l === lang
+          ? "bg-zinc-900 text-white"
+          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
+      ]}
+    >
+      {l.toUpperCase()}
+    </a>
+  ))}
+</div>
