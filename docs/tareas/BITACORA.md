@@ -96,3 +96,16 @@ Formato de cada entrada: `## CICxx · Nombre — fecha`, luego **Estado**, **Arc
 **Tamaños:** CSS generado en `master`: 20.916 bytes; CSS final: 23.942 bytes, incremento de 3.026 bytes (límite: 15 KB). No hay archivos `.js` en `dist/_astro`; el JavaScript inline propio suma 1.616 bytes como máximo en las plantillas de lectura verificadas (inicio: 470; obra/libro: 1.146).
 
 **Capturas fuera del repo:** `C:\Users\Asus\AppData\Local\Temp\cic06-captures-20261208\`. Para cada ruta `/es/`, `/es/digesto/2/4/` y `/en/novelas/1/` se guardaron `before-` y `after-` con los nombres `es-home`, `es-digesto-2-4`, `en-novelas-1` y sufijos `-390.png` y `-1440.png`. `.cache/` y `dist/` quedaron fuera del commit.
+## CIC06-b · Ajustes de la revisión en vivo — 2026-12-08
+
+**Estado:** terminada en `tarea/CIC06-b` e integrada localmente en `master` con merge sin fast-forward. Sin push ni deploy.
+
+**Cambios:** la tarjeta de lectura reserva 4,5 rem para la numeración en ≥ md y se limita a 50 rem en ≥ lg, dejando el espacio sobrante sobre el fondo gris. Las migas, el H1, el aviso, el texto y las referencias quedan alineados. La `inscriptio` se separa 0,375 rem del texto; los párrafos de un fragmento, 0,75 rem; los fragmentos, 1,75 rem. La portada usa “Corpus Iuris Civilis” en los tres idiomas, con la bajada traducida debajo del H1, y el párrafo original alineado a la izquierda en Source Serif 4 con ancho máximo de 66ch.
+
+**Mediciones Playwright (1440×900):** en `/es/digesto/2/4/`, tarjeta x=376–1176 px, número más a la izquierda x=400,03 px (24,03 px dentro), texto x=472–1100,44 px y blanco interior derecho 75,56 px. En `/en/codex/1/1/`, tarjeta x=376–1176 px, número más a la izquierda x=407,16 px (31,16 px dentro), texto x=472–1100,44 px y blanco interior derecho 75,56 px. La separación entre `inscriptio` y texto medida en Digesto fue 6 px.
+
+**Móvil (390×844):** `/es/digesto/2/4/` conserva H1 a y=176–212 px y primer párrafo a y=380,59–441,78 px; `/en/codex/1/1/` conserva H1 a y=244–460 px y primer párrafo a y=512–603,78 px. Ambos quedan dentro del primer viewport.
+
+**Verificación:** `pnpm build` generó 4.632 páginas y `pnpm verify` pasó. Lighthouse móvil en `/es/digesto/2/4/`: Performance 97 y Accesibilidad 100.
+
+**Capturas fuera del repo:** `F:\Proyects\Proyect - CrMoDe\06. Proyectos\codigojustiniano\capturas\CIC06-b\` contiene las seis capturas posteriores a 1440 y 390 px para `/es/`, `/es/digesto/2/4/` y `/en/codex/1/1/`, además de `mediciones.json` y el informe JSON de Lighthouse.
