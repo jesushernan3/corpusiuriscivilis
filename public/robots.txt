@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://corpusiuriscivilis.crmode.com/sitemap-index.xml

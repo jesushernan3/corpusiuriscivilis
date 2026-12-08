@@ -81,8 +81,8 @@ src/content/corpus/{obra}/{libro}.{lang}.json
 | CIC02 | Script de latín: descarga de Grenoble → JSON, validación de conteos, páginas reales | CIC01 |
 | CIC03 | Script de inglés (Scott) → JSON alineado por id, reporte de desalineaciones | CIC02 |
 | CIC04 | Español con traducción automática (herramienta a definir) | CIC03 |
-| CIC05 | Deploy a Hostinger y merge a `master` | decisiones pendientes 1 y 2 |
+| CIC05 | Deploy a Hostinger y merge a `master` | CIC03-b y decisión de deploy |
 
-## 6. Decisiones pendientes (no bloquean CIC01–CIC03)
-1. **Forma de deploy (CIC05):** GitHub Actions por FTP hacia `public_html/proyectos/corpusiuriscivilis/` (como crmode.com, sin `dangerous-clean-slate`), o la rama con `dist/` como hoy. Además: `.htaccess` del sitio con 301 a `corpusiuriscivilis.crmode.com` cuando se entra por `crmode.com/proyectos/corpusiuriscivilis/`, para no duplicar contenido.
+## 6. Decisiones posteriores a CIC03
+1. **Forma de deploy (CIC05, decidida 2026-12-07):** GitHub Actions por FTPS hacia `public_html/proyectos/corpusiuriscivilis/` (como crmode.com, sin `dangerous-clean-slate`). Cada push a `master` construye, verifica y sube `dist/`; los JSON del corpus ya están commiteados. `.htaccess` redirige al subdominio canónico cuando se entra por `crmode.com/proyectos/corpusiuriscivilis/`.
 2. **Herramienta para el español (CIC04):** Google Cloud Translation o DeepL, y si se traduce desde el latín o desde el inglés de Scott. Nota de Opus: DeepL no acepta latín como idioma de origen; Google sí, pero con calidad baja en latín jurídico. Traducir desde el inglés de Scott con cualquiera de las dos da un español bastante mejor, a costa de heredar las imprecisiones de Scott. Se decide con una prueba comparativa sobre 3 o 4 títulos antes de traducir todo.

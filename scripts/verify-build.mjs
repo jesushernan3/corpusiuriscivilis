@@ -13,6 +13,72 @@ function walk(dir) {
 }
 walk(dist);
 const errors = [];
+const site = "https://corpusiuriscivilis.crmode.com";
+const sitemapIndex = path.join(dist, "sitemap-index.xml");
+const seenSitemapUrls = new Set();
+if (!fs.existsSync(sitemapIndex)) errors.push("falta sitemap-index.xml");
+else {
+  const indexXml = fs.readFileSync(sitemapIndex, "utf8");
+  const sitemapUrls = [...indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (m) => m[1],
+  );
+  if (!sitemapUrls.length) errors.push("sitemap-index.xml sin sitemaps");
+  for (const sitemapUrl of sitemapUrls) {
+    const url = new URL(sitemapUrl);
+    if (url.origin !== site) {
+      errors.push("sitemap fuera del dominio: " + sitemapUrl);
+      continue;
+    }
+    const sitemapFile = path.join(dist, url.pathname.replace(/^\//, ""));
+    if (!fs.existsSync(sitemapFile)) {
+      errors.push("sitemap no existe en dist: " + sitemapUrl);
+      continue;
+    }
+    const xml = fs.readFileSync(sitemapFile, "utf8");
+    for (const match of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)) {
+      const pageUrl = new URL(match[1]);
+      if (pageUrl.origin !== site) {
+        errors.push("URL fuera del dominio en sitemap: " + match[1]);
+        continue;
+      }
+      if (seenSitemapUrls.has(pageUrl.href))
+        errors.push("URL duplicada en sitemap: " + pageUrl.href);
+      seenSitemapUrls.add(pageUrl.href);
+      const pageFile = path.join(
+        dist,
+        decodeURIComponent(pageUrl.pathname).replace(/^\//, ""),
+        "index.html",
+      );
+      if (!fs.existsSync(pageFile))
+        errors.push("URL del sitemap sin página en dist: " + pageUrl.href);
+      if (/\/a-propos\/$/.test(pageUrl.pathname))
+        errors.push("redirección en sitemap: " + pageUrl.href);
+    }
+    for (const match of xml.matchAll(/<xhtml:link[^>]*href="([^"]+)"/g)) {
+      const alternate = new URL(match[1]);
+      const file = path.join(
+        dist,
+        decodeURIComponent(alternate.pathname).replace(/^\//, ""),
+        "index.html",
+      );
+      if (alternate.origin !== site || !fs.existsSync(file))
+        errors.push("alternate del sitemap sin página en dist: " + match[1]);
+    }
+  }
+  const expected = pages.filter((file) => {
+    const relative = path.relative(dist, file).replaceAll("\\", "/");
+    return (
+      relative !== "index.html" &&
+      relative !== "404.html" &&
+      !/^(es|la|en)\/a-propos\/index\.html$/.test(relative)
+    );
+  });
+  if (seenSitemapUrls.size !== expected.length)
+    errors.push(
+      `sitemap incompleto: ${seenSitemapUrls.size}/${expected.length} páginas`,
+    );
+}
+
 const counts = { es: 0, la: 0, en: 0 };
 const idsByFile = new Map();
 for (const file of pages) {

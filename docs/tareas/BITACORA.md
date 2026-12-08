@@ -66,3 +66,15 @@ Formato de cada entrada: `## CICxx · Nombre — fecha`, luego **Estado**, **Arc
 - Codex (1): 2 (1.469).
 - Digesto (2): 32 (698), 42 (5.995).
 - Novelas (92): 9 (515), 11 (34), 16 (23), 19 (24), 27 (24), 32 (33), 34 (39), 36 (8), 37 (8), 38 (1.069), 39 (41), 40 (28), 41 (8), 42 (45), 43 (94), 45 (60), 46 (35), 47 (33), 48 (23), 49 (41), 50 (38), 51 (33), 52 (58), 53 (125), 54 (77), 55 (88), 56 (34), 57 (91), 60 (55), 61 (71), 65 (76), 66 (81), 67 (73), 68 (65), 69 (50), 70 (54), 71 (75), 72 (131), 73 (115), 76 (34), 77 (31), 78 (96), 81 (27), 82 (78), 83 (42), 84 (24), 86 (59), 88 (38), 91 (124), 92 (24), 93 (71), 94 (55), 95 (24), 96 (43), 97 (118), 98 (157), 99 (24), 100 (39), 104 (8), 107 (63), 108 (30), 109 (37), 110 (24), 111 (27), 113 (37), 114 (8), 115 (263), 116 (23), 122 (22), 124 (57), 125 (24), 127 (112), 132 (24), 138 (12), 139 (17), 143 (28), 145 (36), 146 (56), 147 (23), 149 (87), 150 (8), 151 (34), 152 (40), 155 (421), 156 (8), 157 (8), 158 (22), 162 (58), 165 (25), 166 (23), 167 (19), 168 (23).
+
+## CIC05 · Deploy con GitHub Actions y SEO de lanzamiento — 2026-12-08
+
+**Estado:** terminada en `astro` e integrada localmente en `master` con merge sin fast-forward. Sin push ni deploy: la publicación ocurrirá cuando Hernán haga `git push origin master`.
+
+**Archivos tocados:** `.github/workflows/deploy.yml`, `public/.htaccess`, `public/robots.txt`, `scripts/generate-sitemap.mjs`, `scripts/verify-build.mjs`, `package.json`, `docs/plan-astro.md`, `docs/tareas/CIC05-deploy.md` y esta bitácora. `dist/` sigue fuera del repo; el build toma los JSON commiteados y no descarga contenido de Grenoble.
+
+**Implementación:** el workflow sigue el de crmode.com: push a `master` o despacho manual, concurrencia `deploy`, permisos de lectura, Node 24 y pnpm 11.22.0, instalación congelada, build, verify y subida FTPS con `SamKirkland/FTP-Deploy-Action@v4.3.5`. Usa los cuatro secretos indicados en la tarea; no activa `dangerous-clean-slate` y tiene 120 minutos de timeout. `.htaccess` redirige el host alternativo al subdominio canónico, fuerza HTTPS y luego manda la raíz a `/es/`. El sitemap se genera desde las páginas del build, con alternates recíprocos de idiomas, y excluye `/`, `404` y `a-propos`; `robots.txt` apunta al índice.
+
+**Verificación:** `pnpm install --frozen-lockfile` pasó; `pnpm build` generó 4632 páginas y un sitemap con 4627 URLs publicables; `pnpm verify` pasó, incluida la comprobación de que las URLs y alternates del sitemap existen en `dist/`. Se confirmó que `dist/.htaccess`, `dist/robots.txt`, `dist/sitemap-index.xml` y `dist/sitemap-0.xml` existen. Revisión manual del YAML sin errores evidentes: `actionlint` no está instalado. Docker y Apache no están disponibles en este equipo, así que `.htaccess` queda pendiente de la prueba HTTP en vivo después del push. Tras el merge, `.gitignore` excluye `dist/` en `master` y el árbol está limpio.
+
+**Desvíos o dudas:** el workflow aún no se ejecutó y no se hicieron pruebas `curl -I` contra el sitio publicado; esas verificaciones dependen del push de Hernán. La carpeta FTPS la define `FTP_SERVER_DIR` en los secretos de GitHub, según la tarea.

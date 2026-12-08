@@ -1,10 +1,11 @@
 {
   "name": "corpusiuriscivilis",
+  "packageManager": "pnpm@11.22.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
     "verify": "node scripts/verify-build.mjs",
     "corpus:la": "node scripts/corpus-la.mjs",
