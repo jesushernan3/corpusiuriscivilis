@@ -19,6 +19,16 @@ const roman = (s) => {
   }
   return n;
 };
+const titleHeading = (text) => {
+  const match = text.match(
+    /^(?:TIT\.?|TITLE\.?)\s+([0-9]+|[IVXLC]+)\.?\s*(.*)$/i,
+  );
+  if (!match) return null;
+  return {
+    number: /^[0-9]+$/.test(match[1]) ? Number(match[1]) : roman(match[1]),
+    rubrica: match[2] || null,
+  };
+};
 let lastRequest = 0;
 async function source(file) {
   const path = join(CACHE, file);
@@ -76,16 +86,21 @@ function parseCodeDigest($, obra, book) {
     const p = $(e),
       t = clean(p.text());
     if (!t) return;
-    const titleMatch = t.match(/^(?:Title|Tit\.)\s*(\d+)\.\s*(.*)$/i);
+    const titleMatch = titleHeading(t);
     if (titleMatch) {
       if (!single) {
         title = {
-          id: `${book}.${titleMatch[1]}`,
-          rubrica: titleMatch[2] || null,
+          id: `${book}.${titleMatch.number}`,
+          rubrica: titleMatch.rubrica,
           fragmentos: [],
         };
         titles.push(title);
-      } else title.rubrica = titleMatch[2] || null;
+      } else title.rubrica = titleMatch.rubrica;
+      frag = undefined;
+      return;
+    }
+    if (/^Titles\s+\d+[-�]\d+\./i.test(t)) {
+      title = undefined;
       frag = undefined;
       return;
     }
@@ -123,12 +138,13 @@ function parseInstitutes($, book) {
       .map((__, a) => $(a).attr("name"))
       .get()
       .find((n) => /^[IVXLCDM]+$/i.test(n));
-    const heading = t.match(/^TIT\.\s*(\d+)\s*(.*)$/i);
-    if (name && heading) {
+    const heading = titleHeading(t);
+    if (name) {
+      const number = heading?.number ?? roman(name);
       title = {
-        id: `${book}.${heading[1]}`,
-        rubrica: heading[2] || null,
-        fragmentos: [{ id: `${book}.${heading[1]}`, parrafos: [] }],
+        id: `${book}.${number}`,
+        rubrica: heading?.rubrica ?? t,
+        fragmentos: [{ id: `${book}.${number}`, parrafos: [] }],
       };
       titles.push(title);
       return;
@@ -214,6 +230,77 @@ function parseIntro($, latin) {
       parrafos: paragraphs,
     },
   ];
+}
+function allParagraphs(titles) {
+  return titles.flatMap((title) => [
+    ...(title.parrafos ?? []),
+    ...title.fragmentos.flatMap((fragment) => fragment.parrafos),
+  ]);
+}
+function assertParagraphBoundaries(titles, obra, book) {
+  const heading = /^\s*(?:TIT\.?|TITLE\.?)\s+[0-9IVXLC]+\b/i;
+  for (const title of titles) {
+    const otherRubrics = titles
+      .filter((other) => other !== title && other.rubrica)
+      .map((other) => ({
+        id: other.id,
+        text: clean(other.rubrica),
+      }));
+    for (const paragraph of allParagraphs([title])) {
+      if (heading.test(paragraph))
+        throw new Error(
+          `${obra}/${book}/${title.id}: encabezado dentro del párrafo: ${paragraph.slice(0, 100)}`,
+        );
+      const content = clean(paragraph);
+      const absorbed = otherRubrics.find((rubric) =>
+        content.includes(rubric.text),
+      );
+      if (absorbed)
+        throw new Error(
+          `${obra}/${book}/${title.id}: rúbrica de ${absorbed.id} dentro del párrafo: ${paragraph.slice(0, 100)}`,
+        );
+    }
+  }
+}
+const wordCount = (text) =>
+  (text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) ?? []).length;
+function sourceBodyWords($, obra, book) {
+  let text = "";
+  if (/^\d+$/.test(book) && (obra === "codex" || obra === "digesto")) {
+    let started = false;
+    $("p").each((_, element) => {
+      const paragraph = clean($(element).text());
+      if (titleHeading(paragraph)) {
+        started = true;
+        return;
+      }
+      if (started && !/^Titles\s+\d+[-�]\d+\./i.test(paragraph))
+        text += ` ${paragraph.replace(/^\d+\.\s*/, "")}`;
+    });
+  } else {
+    $("td").each((_, element) => {
+      const td = $(element);
+      if (td.find('[align="justify"]').length)
+        text += ` ${paras($, element).join(" ")}`;
+    });
+  }
+  return wordCount(text);
+}
+function jsonBodyWords(titles) {
+  return titles.reduce(
+    (count, title) =>
+      count +
+      wordCount(
+        [
+          ...(title.parrafos ?? []),
+          ...title.fragmentos.flatMap((fragment) => [
+            fragment.inscriptio ?? "",
+            ...fragment.parrafos,
+          ]),
+        ].join(" "),
+      ),
+    0,
+  );
 }
 function indexLinks($, obra) {
   const map = new Map();
@@ -384,7 +471,14 @@ for (const [obra, index] of configs) {
       total.faltantes += stats.faltantes.length;
       continue;
     }
+    assertParagraphBoundaries(raw, obra, book);
     const titles = align(latin, raw, stats);
+    assertParagraphBoundaries(titles, obra, book);
+    stats.palabras_fuente = sourceBodyWords($, obra, book);
+    stats.palabras_json = jsonBodyWords(titles);
+    stats.cobertura_palabras = stats.palabras_fuente
+      ? Number(((100 * stats.palabras_json) / stats.palabras_fuente).toFixed(2))
+      : null;
     const data = {
       obra,
       libro: book,

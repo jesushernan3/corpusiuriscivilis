@@ -46,3 +46,23 @@ Formato de cada entrada: `## CICxx · Nombre — fecha`, luego **Estado**, **Arc
 **Huecos y bloques:** faltan en Scott Codex: 1.42, 1.43, 6.48, 10.77, 10.78, 11.78; Digesto: 43.5; Instituciones: 1.25, 2.25, 3.25; Novelas: ninguno. Los títulos ingleses sin divisiones que tienen varios fragmentos latinos se conservan como `bloque_sin_secciones`: 62, 150, 166, 167. Nov.33, que tiene un único fragmento latino, recibió todo el inglés en ese fragmento. Los fragmentos latinos vacíos muestran el aviso «sin texto en la fuente»; los fragmentos sin inglés muestran el latín con «Not translated by Scott».
 
 **Particularidades:** los títulos del Digesto sin ancla se reconocen por su encabezado visible y los libros 30–32 usan sus IDs de fragmento latinos. Las diferencias de numeración de Scott se dejaron en el reporte y no se forzó la alineación. Los títulos faltantes indicados no se identificaron en el inglés; las omisiones se muestran en latín. C.10.31 no tiene texto latino, pero Scott sí trae 66 fragmentos: se publican solo en /en/codex/10/31/ y las rutas latina y española conservan el hueco del índice.
+
+## CIC03-b · Títulos de Scott absorbidos por el anterior — 2026-12-07
+
+**Estado:** terminada en la rama `astro`. Sin push, merge ni deploy.
+
+**Archivos tocados:** `scripts/corpus-en.mjs`, `scripts/out/corpus-en-report.json`, cinco JSON ingleses regenerados (C.1, D.43, Inst.1–3), esta bitácora y `docs/tareas/CIC03-b-titulos-perdidos.md`. `.cache/` queda ignorada y fuera del commit.
+
+**Corrección:** el parser admite `TIT.`, `TIT`, `TITLE`, `Title`, punto opcional y numeración arábiga o romana; en Instituciones el ancla romana también inicia el título. Inst.1.25, 2.25 y 3.25 tienen ahora texto propio. La comparación directa con los HTML confirmó que los últimos párrafos de Inst.1.24, 2.24 y 3.24 terminan respectivamente en «demand security», «all are employed together» y «on the same terms», antes de `TITLE 25`. D.43.5 se recuperó del encabezado `Title V.`. El marcador plural `Titles 42-43` deja de incorporarse a C.1.41. El script falla ante encabezados de título o rúbricas de otro título dentro de párrafos ingleses; el control pasó.
+
+**Siete faltantes revisados:** C.1.42 y 1.43 son huecos reales: Scott dice explícitamente `Titles 42-43. The Latin texts of these two titles are missing.` entre C.1.41 y 1.44. C.6.48 es hueco real: la rúbrica de Scott termina `This title is lacking.` y no tiene constituciones. C.10.77 y 10.78 son huecos reales: la página de Scott termina en `Title 76.` y su única constitución. C.11.78 es hueco real: la página termina en `Title 77.` y dos constituciones. D.43.5 era error de parser: `Title V.` existe entre `Tit. 4.` y `Tit. 6.`; ya tiene sus 35 párrafos en inglés.
+
+**Alineación actualizada:** Codex 80,13 % (3743/4671); Digesto 99,17 % (9062/9138); Instituciones 100 % (99/99); Novelas 97,67 % (924/946).
+
+**Verificación:** `pnpm corpus:en` pasó dos veces con SHA-256 idéntico para los 239 archivos generados: `ba30bdb946b781c17e72b870fed02c432c056e8c84303d53361ab1acd7416a86`. `pnpm build` y `pnpm verify` pasaron.
+
+**Cobertura de palabras:** el reporte cuenta palabras del cuerpo justificado de Scott (sin menús) y de los párrafos/inscripciones incluidos en cada JSON; en Codex y Digesto parte del primer encabezado de título y omite los encabezados de título y la numeración inicial de fragmentos. 95 libros quedan bajo el 98 %. Se listan con su diferencia `palabras fuente − palabras JSON`; el reporte conserva ambos conteos y el porcentaje por libro. Este control cuantitativo señala diferencias existentes fuera de los títulos corregidos aquí, especialmente D.42 y Nov.9, 38 y 155, para revisión posterior.
+
+- Codex (1): 2 (1.469).
+- Digesto (2): 32 (698), 42 (5.995).
+- Novelas (92): 9 (515), 11 (34), 16 (23), 19 (24), 27 (24), 32 (33), 34 (39), 36 (8), 37 (8), 38 (1.069), 39 (41), 40 (28), 41 (8), 42 (45), 43 (94), 45 (60), 46 (35), 47 (33), 48 (23), 49 (41), 50 (38), 51 (33), 52 (58), 53 (125), 54 (77), 55 (88), 56 (34), 57 (91), 60 (55), 61 (71), 65 (76), 66 (81), 67 (73), 68 (65), 69 (50), 70 (54), 71 (75), 72 (131), 73 (115), 76 (34), 77 (31), 78 (96), 81 (27), 82 (78), 83 (42), 84 (24), 86 (59), 88 (38), 91 (124), 92 (24), 93 (71), 94 (55), 95 (24), 96 (43), 97 (118), 98 (157), 99 (24), 100 (39), 104 (8), 107 (63), 108 (30), 109 (37), 110 (24), 111 (27), 113 (37), 114 (8), 115 (263), 116 (23), 122 (22), 124 (57), 125 (24), 127 (112), 132 (24), 138 (12), 139 (17), 143 (28), 145 (36), 146 (56), 147 (23), 149 (87), 150 (8), 151 (34), 152 (40), 155 (421), 156 (8), 157 (8), 158 (22), 162 (58), 165 (25), 166 (23), 167 (19), 168 (23).

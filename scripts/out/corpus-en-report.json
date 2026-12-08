@@ -12,21 +12,21 @@
     },
     "digesto": {
       "fragmentos_latinos": 9138,
-      "alineados": 9061,
-      "solo_en": 32,
-      "desalineados": 36,
-      "faltantes": 1,
+      "alineados": 9062,
+      "solo_en": 31,
+      "desalineados": 35,
+      "faltantes": 0,
       "bloque_sin_secciones": 0,
-      "porcentaje_alineado": 99.16
+      "porcentaje_alineado": 99.17
     },
     "instituciones": {
       "fragmentos_latinos": 99,
-      "alineados": 96,
+      "alineados": 99,
       "solo_en": 0,
       "desalineados": 0,
-      "faltantes": 3,
+      "faltantes": 0,
       "bloque_sin_secciones": 0,
-      "porcentaje_alineado": 96.97
+      "porcentaje_alineado": 100
     },
     "novelas": {
       "fragmentos_latinos": 946,
@@ -701,7 +701,10 @@
         "1.51.13"
       ],
       "alineados": 262,
-      "fragmentos_latinos": 368
+      "fragmentos_latinos": 368,
+      "palabras_fuente": 64439,
+      "palabras_json": 64431,
+      "cobertura_palabras": 99.99
     },
     {
       "obra": "codex",
@@ -1579,7 +1582,10 @@
         "2.56.6"
       ],
       "alineados": 246,
-      "fragmentos_latinos": 347
+      "fragmentos_latinos": 347,
+      "palabras_fuente": 38229,
+      "palabras_json": 36760,
+      "cobertura_palabras": 96.16
     },
     {
       "obra": "codex",
@@ -1755,7 +1761,10 @@
         "3.12.10"
       ],
       "alineados": 295,
-      "fragmentos_latinos": 310
+      "fragmentos_latinos": 310,
+      "palabras_fuente": 38050,
+      "palabras_json": 38050,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -2108,7 +2117,10 @@
         "4.65.34"
       ],
       "alineados": 541,
-      "fragmentos_latinos": 569
+      "fragmentos_latinos": 569,
+      "palabras_fuente": 54335,
+      "palabras_json": 54335,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -2259,7 +2271,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 462,
-      "fragmentos_latinos": 467
+      "fragmentos_latinos": 467,
+      "palabras_fuente": 64264,
+      "palabras_json": 64264,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -2376,7 +2391,10 @@
         "6.25.6"
       ],
       "alineados": 482,
-      "fragmentos_latinos": 489
+      "fragmentos_latinos": 489,
+      "palabras_fuente": 75038,
+      "palabras_json": 75038,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -2499,7 +2517,10 @@
         "7.51.5"
       ],
       "alineados": 434,
-      "fragmentos_latinos": 439
+      "fragmentos_latinos": 439,
+      "palabras_fuente": 52235,
+      "palabras_json": 52235,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -3884,7 +3905,10 @@
         "8.57.4"
       ],
       "alineados": 207,
-      "fragmentos_latinos": 452
+      "fragmentos_latinos": 452,
+      "palabras_fuente": 49498,
+      "palabras_json": 49360,
+      "cobertura_palabras": 99.72
     },
     {
       "obra": "codex",
@@ -4142,7 +4166,10 @@
         "9.36.1"
       ],
       "alineados": 324,
-      "fragmentos_latinos": 331
+      "fragmentos_latinos": 331,
+      "palabras_fuente": 35131,
+      "palabras_json": 35131,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -5026,7 +5053,10 @@
         "10.73.3"
       ],
       "alineados": 171,
-      "fragmentos_latinos": 328
+      "fragmentos_latinos": 328,
+      "palabras_fuente": 30076,
+      "palabras_json": 30076,
+      "cobertura_palabras": 100
     },
     {
       "obra": "codex",
@@ -6022,7 +6052,10 @@
         "11.77.2"
       ],
       "alineados": 140,
-      "fragmentos_latinos": 262
+      "fragmentos_latinos": 262,
+      "palabras_fuente": 29664,
+      "palabras_json": 29658,
+      "cobertura_palabras": 99.98
     },
     {
       "obra": "codex",
@@ -6908,7 +6941,10 @@
         "12.63.4"
       ],
       "alineados": 176,
-      "fragmentos_latinos": 306
+      "fragmentos_latinos": 306,
+      "palabras_fuente": 35002,
+      "palabras_json": 34810,
+      "cobertura_palabras": 99.45
     },
     {
       "obra": "codex",
@@ -6920,7 +6956,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 884,
+      "palabras_json": 876,
+      "cobertura_palabras": 99.1
     },
     {
       "obra": "codex",
@@ -6932,7 +6971,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 667,
+      "palabras_json": 659,
+      "cobertura_palabras": 98.8
     },
     {
       "obra": "codex",
@@ -6944,7 +6986,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 1217,
+      "palabras_json": 1209,
+      "cobertura_palabras": 99.34
     },
     {
       "obra": "digesto",
@@ -6956,7 +7001,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 234,
-      "fragmentos_latinos": 234
+      "fragmentos_latinos": 234,
+      "palabras_fuente": 23456,
+      "palabras_json": 23456,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -6968,7 +7016,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 205,
-      "fragmentos_latinos": 205
+      "fragmentos_latinos": 205,
+      "palabras_fuente": 29520,
+      "palabras_json": 29520,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7087,7 +7138,10 @@
         "3.5.49"
       ],
       "alineados": 181,
-      "fragmentos_latinos": 181
+      "fragmentos_latinos": 181,
+      "palabras_fuente": 25206,
+      "palabras_json": 25206,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7099,7 +7153,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 249,
-      "fragmentos_latinos": 249
+      "fragmentos_latinos": 249,
+      "palabras_fuente": 41453,
+      "palabras_json": 41453,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7111,7 +7168,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 187,
-      "fragmentos_latinos": 187
+      "fragmentos_latinos": 187,
+      "palabras_fuente": 30532,
+      "palabras_json": 30532,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7305,7 +7365,10 @@
         "6.3.3"
       ],
       "alineados": 98,
-      "fragmentos_latinos": 98
+      "fragmentos_latinos": 98,
+      "palabras_fuente": 12293,
+      "palabras_json": 12293,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7338,7 +7401,10 @@
         "7.6.6"
       ],
       "alineados": 176,
-      "fragmentos_latinos": 176
+      "fragmentos_latinos": 176,
+      "palabras_fuente": 25512,
+      "palabras_json": 25512,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7350,7 +7416,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 163,
-      "fragmentos_latinos": 163
+      "fragmentos_latinos": 163,
+      "palabras_fuente": 21196,
+      "palabras_json": 21196,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7362,7 +7431,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 112,
-      "fragmentos_latinos": 112
+      "fragmentos_latinos": 112,
+      "palabras_fuente": 23087,
+      "palabras_json": 23087,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7495,7 +7567,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 120,
-      "fragmentos_latinos": 121
+      "fragmentos_latinos": 121,
+      "palabras_fuente": 23018,
+      "palabras_json": 23018,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7507,7 +7582,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 108,
-      "fragmentos_latinos": 108
+      "fragmentos_latinos": 108,
+      "palabras_fuente": 15821,
+      "palabras_json": 15821,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7519,7 +7597,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 192,
-      "fragmentos_latinos": 192
+      "fragmentos_latinos": 192,
+      "palabras_fuente": 29890,
+      "palabras_json": 29890,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7531,7 +7612,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 132,
-      "fragmentos_latinos": 132
+      "fragmentos_latinos": 132,
+      "palabras_fuente": 19974,
+      "palabras_json": 19974,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7543,7 +7627,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 77,
-      "fragmentos_latinos": 77
+      "fragmentos_latinos": 77,
+      "palabras_fuente": 16794,
+      "palabras_json": 16794,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7555,7 +7642,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 87,
-      "fragmentos_latinos": 87
+      "fragmentos_latinos": 87,
+      "palabras_fuente": 19366,
+      "palabras_json": 19366,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7567,7 +7657,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 90,
-      "fragmentos_latinos": 90
+      "fragmentos_latinos": 90,
+      "palabras_fuente": 16030,
+      "palabras_json": 16030,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7579,7 +7672,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 146,
-      "fragmentos_latinos": 146
+      "fragmentos_latinos": 146,
+      "palabras_fuente": 27421,
+      "palabras_json": 27421,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7638,7 +7734,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 173,
-      "fragmentos_latinos": 174
+      "fragmentos_latinos": 174,
+      "palabras_fuente": 24360,
+      "palabras_json": 24360,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7650,7 +7749,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 147,
-      "fragmentos_latinos": 147
+      "fragmentos_latinos": 147,
+      "palabras_fuente": 31070,
+      "palabras_json": 31070,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7662,7 +7764,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 100,
-      "fragmentos_latinos": 100
+      "fragmentos_latinos": 100,
+      "palabras_fuente": 17197,
+      "palabras_json": 17197,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7674,7 +7779,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 144,
-      "fragmentos_latinos": 144
+      "fragmentos_latinos": 144,
+      "palabras_fuente": 27688,
+      "palabras_json": 27688,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7757,7 +7865,10 @@
         "22.3.31"
       ],
       "alineados": 128,
-      "fragmentos_latinos": 128
+      "fragmentos_latinos": 128,
+      "palabras_fuente": 15578,
+      "palabras_json": 15578,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7914,7 +8025,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 221,
-      "fragmentos_latinos": 222
+      "fragmentos_latinos": 222,
+      "palabras_fuente": 28362,
+      "palabras_json": 28362,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7926,7 +8040,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 145,
-      "fragmentos_latinos": 145
+      "fragmentos_latinos": 145,
+      "palabras_fuente": 28400,
+      "palabras_json": 28400,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -7938,7 +8055,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 67,
-      "fragmentos_latinos": 67
+      "fragmentos_latinos": 67,
+      "palabras_fuente": 11197,
+      "palabras_json": 11197,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8054,7 +8174,10 @@
         "26.9.8"
       ],
       "alineados": 207,
-      "fragmentos_latinos": 208
+      "fragmentos_latinos": 208,
+      "palabras_fuente": 32056,
+      "palabras_json": 32056,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8066,7 +8189,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 148,
-      "fragmentos_latinos": 148
+      "fragmentos_latinos": 148,
+      "palabras_fuente": 28574,
+      "palabras_json": 28574,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8271,7 +8397,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 266,
-      "fragmentos_latinos": 267
+      "fragmentos_latinos": 267,
+      "palabras_fuente": 43988,
+      "palabras_json": 43988,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8283,7 +8412,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 235,
-      "fragmentos_latinos": 235
+      "fragmentos_latinos": 235,
+      "palabras_fuente": 35720,
+      "palabras_json": 35720,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8555,7 +8687,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 124,
-      "fragmentos_latinos": 128
+      "fragmentos_latinos": 128,
+      "palabras_fuente": 26383,
+      "palabras_json": 26383,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8567,7 +8702,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 89,
-      "fragmentos_latinos": 89
+      "fragmentos_latinos": 89,
+      "palabras_fuente": 23578,
+      "palabras_json": 23450,
+      "cobertura_palabras": 99.46
     },
     {
       "obra": "digesto",
@@ -8579,7 +8717,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 103,
-      "fragmentos_latinos": 103
+      "fragmentos_latinos": 103,
+      "palabras_fuente": 26704,
+      "palabras_json": 26006,
+      "cobertura_palabras": 97.39
     },
     {
       "obra": "digesto",
@@ -8591,7 +8732,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 206,
-      "fragmentos_latinos": 206
+      "fragmentos_latinos": 206,
+      "palabras_fuente": 35636,
+      "palabras_json": 35636,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8730,7 +8874,10 @@
         "34.5.30"
       ],
       "alineados": 192,
-      "fragmentos_latinos": 193
+      "fragmentos_latinos": 193,
+      "palabras_fuente": 36073,
+      "palabras_json": 36073,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8742,7 +8889,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 218,
-      "fragmentos_latinos": 218
+      "fragmentos_latinos": 218,
+      "palabras_fuente": 40173,
+      "palabras_json": 40173,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8967,7 +9117,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 145,
-      "fragmentos_latinos": 151
+      "fragmentos_latinos": 151,
+      "palabras_fuente": 41999,
+      "palabras_json": 41999,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8979,7 +9132,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 172,
-      "fragmentos_latinos": 172
+      "fragmentos_latinos": 172,
+      "palabras_fuente": 39327,
+      "palabras_json": 39327,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -8991,7 +9147,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 202,
-      "fragmentos_latinos": 202
+      "fragmentos_latinos": 202,
+      "palabras_fuente": 46789,
+      "palabras_json": 46789,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9003,7 +9162,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 192,
-      "fragmentos_latinos": 192
+      "fragmentos_latinos": 192,
+      "palabras_fuente": 39869,
+      "palabras_json": 39869,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9122,7 +9284,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 328,
-      "fragmentos_latinos": 330
+      "fragmentos_latinos": 330,
+      "palabras_fuente": 54654,
+      "palabras_json": 54654,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9134,7 +9299,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 217,
-      "fragmentos_latinos": 217
+      "fragmentos_latinos": 217,
+      "palabras_fuente": 37077,
+      "palabras_json": 37077,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9322,34 +9490,17 @@
         "42.7.7"
       ],
       "alineados": 128,
-      "fragmentos_latinos": 172
+      "fragmentos_latinos": 172,
+      "palabras_fuente": 26374,
+      "palabras_json": 20379,
+      "cobertura_palabras": 77.27
     },
     {
       "obra": "digesto",
       "libro": "43",
       "archivo": "D43_Scott.htm",
-      "titulos_alineados": 32,
+      "titulos_alineados": 33,
       "desalineados": [
-        {
-          "titulo": "43.4",
-          "latin": [
-            "43.4.1",
-            "43.4.2",
-            "43.4.3",
-            "43.4.4"
-          ],
-          "scott": [
-            "43.4.1",
-            "43.4.2",
-            "43.4.3",
-            "43.4.4",
-            "43.4.1",
-            "43.4.2",
-            "43.4.3",
-            "43.4.4",
-            "43.4.5"
-          ]
-        },
         {
           "titulo": "43.20",
           "latin": [
@@ -9373,15 +9524,14 @@
           ]
         }
       ],
-      "faltantes": [
-        "43.5"
-      ],
+      "faltantes": [],
       "bloque_sin_secciones": [],
-      "solo_en": [
-        "43.4.5"
-      ],
-      "alineados": 152,
-      "fragmentos_latinos": 154
+      "solo_en": [],
+      "alineados": 153,
+      "fragmentos_latinos": 154,
+      "palabras_fuente": 43413,
+      "palabras_json": 43413,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9462,7 +9612,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 153,
-      "fragmentos_latinos": 154
+      "fragmentos_latinos": 154,
+      "palabras_fuente": 25688,
+      "palabras_json": 25688,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9474,7 +9627,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 200,
-      "fragmentos_latinos": 200
+      "fragmentos_latinos": 200,
+      "palabras_fuente": 31649,
+      "palabras_json": 31649,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9545,7 +9701,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 307,
-      "fragmentos_latinos": 308
+      "fragmentos_latinos": 308,
+      "palabras_fuente": 41942,
+      "palabras_json": 41942,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9754,7 +9913,10 @@
         "47.2.94"
       ],
       "alineados": 249,
-      "fragmentos_latinos": 249
+      "fragmentos_latinos": 249,
+      "palabras_fuente": 44570,
+      "palabras_json": 44570,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -9946,7 +10108,10 @@
         "48.22.19"
       ],
       "alineados": 346,
-      "fragmentos_latinos": 349
+      "fragmentos_latinos": 349,
+      "palabras_fuente": 49077,
+      "palabras_json": 49077,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -10076,7 +10241,10 @@
         "49.13.2"
       ],
       "alineados": 175,
-      "fragmentos_latinos": 177
+      "fragmentos_latinos": 177,
+      "palabras_fuente": 31054,
+      "palabras_json": 31054,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -10180,7 +10348,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 622,
-      "fragmentos_latinos": 628
+      "fragmentos_latinos": 628,
+      "palabras_fuente": 48343,
+      "palabras_json": 48343,
+      "cobertura_palabras": 100
     },
     {
       "obra": "digesto",
@@ -10192,7 +10363,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 4974,
+      "palabras_json": 4966,
+      "cobertura_palabras": 99.84
     },
     {
       "obra": "digesto",
@@ -10204,7 +10378,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 4905,
+      "palabras_json": 4897,
+      "cobertura_palabras": 99.84
     },
     {
       "obra": "digesto",
@@ -10216,49 +10393,55 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 4837,
+      "palabras_json": 4829,
+      "cobertura_palabras": 99.83
     },
     {
       "obra": "instituciones",
       "libro": "1",
       "archivo": "just1_Scott.htm",
-      "titulos_alineados": 25,
+      "titulos_alineados": 26,
       "desalineados": [],
-      "faltantes": [
-        "1.25"
-      ],
+      "faltantes": [],
       "bloque_sin_secciones": [],
       "solo_en": [],
-      "alineados": 25,
-      "fragmentos_latinos": 26
+      "alineados": 26,
+      "fragmentos_latinos": 26,
+      "palabras_fuente": 12866,
+      "palabras_json": 12858,
+      "cobertura_palabras": 99.94
     },
     {
       "obra": "instituciones",
       "libro": "2",
       "archivo": "just2_Scott.htm",
-      "titulos_alineados": 24,
+      "titulos_alineados": 25,
       "desalineados": [],
-      "faltantes": [
-        "2.25"
-      ],
+      "faltantes": [],
       "bloque_sin_secciones": [],
       "solo_en": [],
-      "alineados": 24,
-      "fragmentos_latinos": 25
+      "alineados": 25,
+      "fragmentos_latinos": 25,
+      "palabras_fuente": 27783,
+      "palabras_json": 27775,
+      "cobertura_palabras": 99.97
     },
     {
       "obra": "instituciones",
       "libro": "3",
       "archivo": "just3_Scott.gr.htm",
-      "titulos_alineados": 28,
+      "titulos_alineados": 29,
       "desalineados": [],
-      "faltantes": [
-        "3.25"
-      ],
+      "faltantes": [],
       "bloque_sin_secciones": [],
       "solo_en": [],
-      "alineados": 28,
-      "fragmentos_latinos": 29
+      "alineados": 29,
+      "fragmentos_latinos": 29,
+      "palabras_fuente": 23270,
+      "palabras_json": 23262,
+      "cobertura_palabras": 99.97
     },
     {
       "obra": "instituciones",
@@ -10270,7 +10453,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 18,
-      "fragmentos_latinos": 18
+      "fragmentos_latinos": 18,
+      "palabras_fuente": 21637,
+      "palabras_json": 21629,
+      "cobertura_palabras": 99.96
     },
     {
       "obra": "instituciones",
@@ -10282,7 +10468,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 649,
+      "palabras_json": 641,
+      "cobertura_palabras": 98.77
     },
     {
       "obra": "novelas",
@@ -10294,7 +10483,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 3827,
+      "palabras_json": 3803,
+      "cobertura_palabras": 99.37
     },
     {
       "obra": "novelas",
@@ -10306,7 +10498,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 7
+      "fragmentos_latinos": 7,
+      "palabras_fuente": 3102,
+      "palabras_json": 3041,
+      "cobertura_palabras": 98.03
     },
     {
       "obra": "novelas",
@@ -10318,7 +10513,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 2103,
+      "palabras_json": 2062,
+      "cobertura_palabras": 98.05
     },
     {
       "obra": "novelas",
@@ -10330,7 +10528,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1499,
+      "palabras_json": 1491,
+      "cobertura_palabras": 99.47
     },
     {
       "obra": "novelas",
@@ -10342,7 +10543,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 11,
-      "fragmentos_latinos": 11
+      "fragmentos_latinos": 11,
+      "palabras_fuente": 2667,
+      "palabras_json": 2642,
+      "cobertura_palabras": 99.06
     },
     {
       "obra": "novelas",
@@ -10354,7 +10558,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 10,
-      "fragmentos_latinos": 10
+      "fragmentos_latinos": 10,
+      "palabras_fuente": 4384,
+      "palabras_json": 4362,
+      "cobertura_palabras": 99.5
     },
     {
       "obra": "novelas",
@@ -10366,7 +10573,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 14,
-      "fragmentos_latinos": 14
+      "fragmentos_latinos": 14,
+      "palabras_fuente": 5672,
+      "palabras_json": 5620,
+      "cobertura_palabras": 99.08
     },
     {
       "obra": "novelas",
@@ -10378,7 +10588,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 16,
-      "fragmentos_latinos": 16
+      "fragmentos_latinos": 16,
+      "palabras_fuente": 5860,
+      "palabras_json": 5852,
+      "cobertura_palabras": 99.86
     },
     {
       "obra": "novelas",
@@ -10390,7 +10603,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 554,
+      "palabras_json": 39,
+      "cobertura_palabras": 7.04
     },
     {
       "obra": "novelas",
@@ -10415,7 +10631,10 @@
         "10.epilogus"
       ],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 546,
+      "palabras_json": 538,
+      "cobertura_palabras": 98.53
     },
     {
       "obra": "novelas",
@@ -10441,7 +10660,10 @@
         "11.epilogus"
       ],
       "alineados": 0,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 766,
+      "palabras_json": 732,
+      "cobertura_palabras": 95.56
     },
     {
       "obra": "novelas",
@@ -10453,7 +10675,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 1429,
+      "palabras_json": 1421,
+      "cobertura_palabras": 99.44
     },
     {
       "obra": "novelas",
@@ -10465,7 +10690,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 2019,
+      "palabras_json": 2011,
+      "cobertura_palabras": 99.6
     },
     {
       "obra": "novelas",
@@ -10490,7 +10718,10 @@
         "14.epilogus"
       ],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 1236,
+      "palabras_json": 1228,
+      "cobertura_palabras": 99.35
     },
     {
       "obra": "novelas",
@@ -10527,7 +10758,10 @@
         "15.epilogus"
       ],
       "alineados": 7,
-      "fragmentos_latinos": 7
+      "fragmentos_latinos": 7,
+      "palabras_fuente": 2338,
+      "palabras_json": 2330,
+      "cobertura_palabras": 99.66
     },
     {
       "obra": "novelas",
@@ -10539,7 +10773,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 491,
+      "palabras_json": 468,
+      "cobertura_palabras": 95.32
     },
     {
       "obra": "novelas",
@@ -10551,7 +10788,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 18,
-      "fragmentos_latinos": 18
+      "fragmentos_latinos": 18,
+      "palabras_fuente": 3414,
+      "palabras_json": 3406,
+      "cobertura_palabras": 99.77
     },
     {
       "obra": "novelas",
@@ -10596,7 +10836,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 12,
-      "fragmentos_latinos": 13
+      "fragmentos_latinos": 13,
+      "palabras_fuente": 3687,
+      "palabras_json": 3631,
+      "cobertura_palabras": 98.48
     },
     {
       "obra": "novelas",
@@ -10608,7 +10851,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 615,
+      "palabras_json": 591,
+      "cobertura_palabras": 96.1
     },
     {
       "obra": "novelas",
@@ -10651,7 +10897,10 @@
         "20.9"
       ],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 1329,
+      "palabras_json": 1321,
+      "cobertura_palabras": 99.4
     },
     {
       "obra": "novelas",
@@ -10663,7 +10912,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 576,
+      "palabras_json": 568,
+      "cobertura_palabras": 98.61
     },
     {
       "obra": "novelas",
@@ -10675,7 +10927,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 50,
-      "fragmentos_latinos": 50
+      "fragmentos_latinos": 50,
+      "palabras_fuente": 14717,
+      "palabras_json": 14693,
+      "cobertura_palabras": 99.84
     },
     {
       "obra": "novelas",
@@ -10707,7 +10962,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1151,
+      "palabras_json": 1143,
+      "cobertura_palabras": 99.3
     },
     {
       "obra": "novelas",
@@ -10719,7 +10977,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 7
+      "fragmentos_latinos": 7,
+      "palabras_fuente": 2495,
+      "palabras_json": 2487,
+      "cobertura_palabras": 99.68
     },
     {
       "obra": "novelas",
@@ -10731,7 +10992,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 2804,
+      "palabras_json": 2780,
+      "cobertura_palabras": 99.14
     },
     {
       "obra": "novelas",
@@ -10743,7 +11007,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 2490,
+      "palabras_json": 2466,
+      "cobertura_palabras": 99.04
     },
     {
       "obra": "novelas",
@@ -10755,7 +11022,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 761,
+      "palabras_json": 737,
+      "cobertura_palabras": 96.85
     },
     {
       "obra": "novelas",
@@ -10767,7 +11037,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 10,
-      "fragmentos_latinos": 10
+      "fragmentos_latinos": 10,
+      "palabras_fuente": 2587,
+      "palabras_json": 2579,
+      "cobertura_palabras": 99.69
     },
     {
       "obra": "novelas",
@@ -10779,7 +11052,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 7
+      "fragmentos_latinos": 7,
+      "palabras_fuente": 1858,
+      "palabras_json": 1850,
+      "cobertura_palabras": 99.57
     },
     {
       "obra": "novelas",
@@ -10791,7 +11067,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 13,
-      "fragmentos_latinos": 13
+      "fragmentos_latinos": 13,
+      "palabras_fuente": 4602,
+      "palabras_json": 4578,
+      "cobertura_palabras": 99.48
     },
     {
       "obra": "novelas",
@@ -10803,7 +11082,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1354,
+      "palabras_json": 1330,
+      "cobertura_palabras": 98.23
     },
     {
       "obra": "novelas",
@@ -10815,7 +11097,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 420,
+      "palabras_json": 387,
+      "cobertura_palabras": 92.14
     },
     {
       "obra": "novelas",
@@ -10827,7 +11112,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 194,
+      "palabras_json": 195,
+      "cobertura_palabras": 100.52
     },
     {
       "obra": "novelas",
@@ -10854,7 +11142,10 @@
         "34.praefatio"
       ],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 489,
+      "palabras_json": 450,
+      "cobertura_palabras": 92.02
     },
     {
       "obra": "novelas",
@@ -10866,7 +11157,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 241,
+      "palabras_json": 239,
+      "cobertura_palabras": 99.17
     },
     {
       "obra": "novelas",
@@ -10878,7 +11172,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 73,
+      "palabras_json": 65,
+      "cobertura_palabras": 89.04
     },
     {
       "obra": "novelas",
@@ -10890,7 +11187,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 179,
+      "palabras_json": 171,
+      "cobertura_palabras": 95.53
     },
     {
       "obra": "novelas",
@@ -10925,7 +11225,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 2731,
+      "palabras_json": 1662,
+      "cobertura_palabras": 60.86
     },
     {
       "obra": "novelas",
@@ -10937,7 +11240,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1844,
+      "palabras_json": 1803,
+      "cobertura_palabras": 97.78
     },
     {
       "obra": "novelas",
@@ -10949,7 +11255,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 1139,
+      "palabras_json": 1111,
+      "cobertura_palabras": 97.54
     },
     {
       "obra": "novelas",
@@ -10961,7 +11270,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 194,
+      "palabras_json": 186,
+      "cobertura_palabras": 95.88
     },
     {
       "obra": "novelas",
@@ -10973,7 +11285,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1821,
+      "palabras_json": 1776,
+      "cobertura_palabras": 97.53
     },
     {
       "obra": "novelas",
@@ -10985,7 +11300,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 1415,
+      "palabras_json": 1321,
+      "cobertura_palabras": 93.36
     },
     {
       "obra": "novelas",
@@ -10997,7 +11315,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1226,
+      "palabras_json": 1204,
+      "cobertura_palabras": 98.21
     },
     {
       "obra": "novelas",
@@ -11009,7 +11330,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 675,
+      "palabras_json": 615,
+      "cobertura_palabras": 91.11
     },
     {
       "obra": "novelas",
@@ -11021,7 +11345,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 985,
+      "palabras_json": 950,
+      "cobertura_palabras": 96.45
     },
     {
       "obra": "novelas",
@@ -11033,7 +11360,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 950,
+      "palabras_json": 917,
+      "cobertura_palabras": 96.53
     },
     {
       "obra": "novelas",
@@ -11045,7 +11375,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 650,
+      "palabras_json": 627,
+      "cobertura_palabras": 96.46
     },
     {
       "obra": "novelas",
@@ -11057,7 +11390,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1853,
+      "palabras_json": 1812,
+      "cobertura_palabras": 97.79
     },
     {
       "obra": "novelas",
@@ -11069,7 +11405,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 582,
+      "palabras_json": 544,
+      "cobertura_palabras": 93.47
     },
     {
       "obra": "novelas",
@@ -11081,7 +11420,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 657,
+      "palabras_json": 624,
+      "cobertura_palabras": 94.98
     },
     {
       "obra": "novelas",
@@ -11093,7 +11435,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 626,
+      "palabras_json": 568,
+      "cobertura_palabras": 90.73
     },
     {
       "obra": "novelas",
@@ -11105,7 +11450,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 2682,
+      "palabras_json": 2557,
+      "cobertura_palabras": 95.34
     },
     {
       "obra": "novelas",
@@ -11117,7 +11465,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 931,
+      "palabras_json": 854,
+      "cobertura_palabras": 91.73
     },
     {
       "obra": "novelas",
@@ -11129,7 +11480,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 732,
+      "palabras_json": 644,
+      "cobertura_palabras": 87.98
     },
     {
       "obra": "novelas",
@@ -11141,7 +11495,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 374,
+      "palabras_json": 340,
+      "cobertura_palabras": 90.91
     },
     {
       "obra": "novelas",
@@ -11153,7 +11510,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 605,
+      "palabras_json": 514,
+      "cobertura_palabras": 84.96
     },
     {
       "obra": "novelas",
@@ -11179,7 +11539,10 @@
         "58.epilogus"
       ],
       "alineados": 0,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 700,
+      "palabras_json": 692,
+      "cobertura_palabras": 98.86
     },
     {
       "obra": "novelas",
@@ -11191,7 +11554,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 9,
-      "fragmentos_latinos": 9
+      "fragmentos_latinos": 9,
+      "palabras_fuente": 2828,
+      "palabras_json": 2820,
+      "cobertura_palabras": 99.72
     },
     {
       "obra": "novelas",
@@ -11203,7 +11569,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1565,
+      "palabras_json": 1510,
+      "cobertura_palabras": 96.49
     },
     {
       "obra": "novelas",
@@ -11215,7 +11584,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 1086,
+      "palabras_json": 1015,
+      "cobertura_palabras": 93.46
     },
     {
       "obra": "novelas",
@@ -11229,7 +11601,10 @@
       ],
       "solo_en": [],
       "alineados": 0,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 468,
+      "palabras_json": 460,
+      "cobertura_palabras": 98.29
     },
     {
       "obra": "novelas",
@@ -11241,7 +11616,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 577,
+      "palabras_json": 569,
+      "cobertura_palabras": 98.61
     },
     {
       "obra": "novelas",
@@ -11253,7 +11631,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 906,
+      "palabras_json": 898,
+      "cobertura_palabras": 99.12
     },
     {
       "obra": "novelas",
@@ -11277,7 +11658,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 322,
+      "palabras_json": 246,
+      "cobertura_palabras": 76.4
     },
     {
       "obra": "novelas",
@@ -11289,7 +11673,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 1516,
+      "palabras_json": 1435,
+      "cobertura_palabras": 94.66
     },
     {
       "obra": "novelas",
@@ -11301,7 +11688,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 901,
+      "palabras_json": 828,
+      "cobertura_palabras": 91.9
     },
     {
       "obra": "novelas",
@@ -11313,7 +11703,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 527,
+      "palabras_json": 462,
+      "cobertura_palabras": 87.67
     },
     {
       "obra": "novelas",
@@ -11325,7 +11718,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 2238,
+      "palabras_json": 2188,
+      "cobertura_palabras": 97.77
     },
     {
       "obra": "novelas",
@@ -11337,7 +11733,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 622,
+      "palabras_json": 568,
+      "cobertura_palabras": 91.32
     },
     {
       "obra": "novelas",
@@ -11349,7 +11748,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 412,
+      "palabras_json": 337,
+      "cobertura_palabras": 81.8
     },
     {
       "obra": "novelas",
@@ -11361,7 +11763,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 10,
-      "fragmentos_latinos": 10
+      "fragmentos_latinos": 10,
+      "palabras_fuente": 2016,
+      "palabras_json": 1885,
+      "cobertura_palabras": 93.5
     },
     {
       "obra": "novelas",
@@ -11373,7 +11778,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 11,
-      "fragmentos_latinos": 11
+      "fragmentos_latinos": 11,
+      "palabras_fuente": 2448,
+      "palabras_json": 2333,
+      "cobertura_palabras": 95.3
     },
     {
       "obra": "novelas",
@@ -11385,7 +11793,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 3006,
+      "palabras_json": 2963,
+      "cobertura_palabras": 98.57
     },
     {
       "obra": "novelas",
@@ -11397,7 +11808,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 144,
+      "palabras_json": 143,
+      "cobertura_palabras": 99.31
     },
     {
       "obra": "novelas",
@@ -11409,7 +11823,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 652,
+      "palabras_json": 618,
+      "cobertura_palabras": 94.79
     },
     {
       "obra": "novelas",
@@ -11434,7 +11851,10 @@
         "77.praefatio"
       ],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 543,
+      "palabras_json": 512,
+      "cobertura_palabras": 94.29
     },
     {
       "obra": "novelas",
@@ -11446,7 +11866,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 7
+      "fragmentos_latinos": 7,
+      "palabras_fuente": 1677,
+      "palabras_json": 1581,
+      "cobertura_palabras": 94.28
     },
     {
       "obra": "novelas",
@@ -11458,7 +11881,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 704,
+      "palabras_json": 696,
+      "cobertura_palabras": 98.86
     },
     {
       "obra": "novelas",
@@ -11470,7 +11896,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 12,
-      "fragmentos_latinos": 12
+      "fragmentos_latinos": 12,
+      "palabras_fuente": 2285,
+      "palabras_json": 2277,
+      "cobertura_palabras": 99.65
     },
     {
       "obra": "novelas",
@@ -11482,7 +11911,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1014,
+      "palabras_json": 987,
+      "cobertura_palabras": 97.34
     },
     {
       "obra": "novelas",
@@ -11494,7 +11926,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 16,
-      "fragmentos_latinos": 16
+      "fragmentos_latinos": 16,
+      "palabras_fuente": 2652,
+      "palabras_json": 2574,
+      "cobertura_palabras": 97.06
     },
     {
       "obra": "novelas",
@@ -11506,7 +11941,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 674,
+      "palabras_json": 632,
+      "cobertura_palabras": 93.77
     },
     {
       "obra": "novelas",
@@ -11518,7 +11956,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1145,
+      "palabras_json": 1121,
+      "cobertura_palabras": 97.9
     },
     {
       "obra": "novelas",
@@ -11530,7 +11971,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 7,
-      "fragmentos_latinos": 7
+      "fragmentos_latinos": 7,
+      "palabras_fuente": 1262,
+      "palabras_json": 1254,
+      "cobertura_palabras": 99.37
     },
     {
       "obra": "novelas",
@@ -11542,7 +11986,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 10,
-      "fragmentos_latinos": 10
+      "fragmentos_latinos": 10,
+      "palabras_fuente": 1160,
+      "palabras_json": 1101,
+      "cobertura_palabras": 94.91
     },
     {
       "obra": "novelas",
@@ -11554,7 +12001,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 626,
+      "palabras_json": 618,
+      "cobertura_palabras": 98.72
     },
     {
       "obra": "novelas",
@@ -11566,7 +12016,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 850,
+      "palabras_json": 812,
+      "cobertura_palabras": 95.53
     },
     {
       "obra": "novelas",
@@ -11578,7 +12031,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 17,
-      "fragmentos_latinos": 17
+      "fragmentos_latinos": 17,
+      "palabras_fuente": 6639,
+      "palabras_json": 6589,
+      "cobertura_palabras": 99.25
     },
     {
       "obra": "novelas",
@@ -11590,7 +12046,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 11,
-      "fragmentos_latinos": 11
+      "fragmentos_latinos": 11,
+      "palabras_fuente": 3076,
+      "palabras_json": 3052,
+      "cobertura_palabras": 99.22
     },
     {
       "obra": "novelas",
@@ -11602,7 +12061,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1057,
+      "palabras_json": 933,
+      "cobertura_palabras": 88.27
     },
     {
       "obra": "novelas",
@@ -11614,7 +12076,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 487,
+      "palabras_json": 463,
+      "cobertura_palabras": 95.07
     },
     {
       "obra": "novelas",
@@ -11626,7 +12091,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 630,
+      "palabras_json": 559,
+      "cobertura_palabras": 88.73
     },
     {
       "obra": "novelas",
@@ -11638,7 +12106,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 919,
+      "palabras_json": 864,
+      "cobertura_palabras": 94.02
     },
     {
       "obra": "novelas",
@@ -11650,7 +12121,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 834,
+      "palabras_json": 810,
+      "cobertura_palabras": 97.12
     },
     {
       "obra": "novelas",
@@ -11662,7 +12136,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 603,
+      "palabras_json": 560,
+      "cobertura_palabras": 92.87
     },
     {
       "obra": "novelas",
@@ -11674,7 +12151,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 3480,
+      "palabras_json": 3362,
+      "cobertura_palabras": 96.61
     },
     {
       "obra": "novelas",
@@ -11686,7 +12166,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1466,
+      "palabras_json": 1309,
+      "cobertura_palabras": 89.29
     },
     {
       "obra": "novelas",
@@ -11698,7 +12181,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 579,
+      "palabras_json": 555,
+      "cobertura_palabras": 95.85
     },
     {
       "obra": "novelas",
@@ -11710,7 +12196,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1276,
+      "palabras_json": 1237,
+      "cobertura_palabras": 96.94
     },
     {
       "obra": "novelas",
@@ -11722,7 +12211,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 2044,
+      "palabras_json": 2006,
+      "cobertura_palabras": 98.14
     },
     {
       "obra": "novelas",
@@ -11734,7 +12226,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1284,
+      "palabras_json": 1260,
+      "cobertura_palabras": 98.13
     },
     {
       "obra": "novelas",
@@ -11746,7 +12241,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1430,
+      "palabras_json": 1422,
+      "cobertura_palabras": 99.44
     },
     {
       "obra": "novelas",
@@ -11758,7 +12256,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 115,
+      "palabras_json": 107,
+      "cobertura_palabras": 93.04
     },
     {
       "obra": "novelas",
@@ -11770,7 +12271,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 2528,
+      "palabras_json": 2520,
+      "cobertura_palabras": 99.68
     },
     {
       "obra": "novelas",
@@ -11782,7 +12286,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 858,
+      "palabras_json": 850,
+      "cobertura_palabras": 99.07
     },
     {
       "obra": "novelas",
@@ -11794,7 +12301,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 895,
+      "palabras_json": 832,
+      "cobertura_palabras": 92.96
     },
     {
       "obra": "novelas",
@@ -11806,7 +12316,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1307,
+      "palabras_json": 1277,
+      "cobertura_palabras": 97.7
     },
     {
       "obra": "novelas",
@@ -11818,7 +12331,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 900,
+      "palabras_json": 863,
+      "cobertura_palabras": 95.89
     },
     {
       "obra": "novelas",
@@ -11830,7 +12346,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 209,
+      "palabras_json": 185,
+      "cobertura_palabras": 88.52
     },
     {
       "obra": "novelas",
@@ -11842,7 +12361,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 545,
+      "palabras_json": 518,
+      "cobertura_palabras": 95.05
     },
     {
       "obra": "novelas",
@@ -11854,7 +12376,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1972,
+      "palabras_json": 1938,
+      "cobertura_palabras": 98.28
     },
     {
       "obra": "novelas",
@@ -11866,7 +12391,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1190,
+      "palabras_json": 1153,
+      "cobertura_palabras": 96.89
     },
     {
       "obra": "novelas",
@@ -11893,7 +12421,10 @@
         "114.epilogus"
       ],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 362,
+      "palabras_json": 354,
+      "cobertura_palabras": 97.79
     },
     {
       "obra": "novelas",
@@ -11905,7 +12436,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 4734,
+      "palabras_json": 4471,
+      "cobertura_palabras": 94.44
     },
     {
       "obra": "novelas",
@@ -11917,7 +12451,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 536,
+      "palabras_json": 513,
+      "cobertura_palabras": 95.71
     },
     {
       "obra": "novelas",
@@ -11929,7 +12466,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 17,
-      "fragmentos_latinos": 17
+      "fragmentos_latinos": 17,
+      "palabras_fuente": 5216,
+      "palabras_json": 5169,
+      "cobertura_palabras": 99.1
     },
     {
       "obra": "novelas",
@@ -11941,7 +12481,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 1970,
+      "palabras_json": 1948,
+      "cobertura_palabras": 98.88
     },
     {
       "obra": "novelas",
@@ -11953,7 +12496,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 12,
-      "fragmentos_latinos": 12
+      "fragmentos_latinos": 12,
+      "palabras_fuente": 1462,
+      "palabras_json": 1439,
+      "cobertura_palabras": 98.43
     },
     {
       "obra": "novelas",
@@ -11965,7 +12511,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 13,
-      "fragmentos_latinos": 13
+      "fragmentos_latinos": 13,
+      "palabras_fuente": 4260,
+      "palabras_json": 4237,
+      "cobertura_palabras": 99.46
     },
     {
       "obra": "novelas",
@@ -11977,7 +12526,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 599,
+      "palabras_json": 591,
+      "cobertura_palabras": 98.66
     },
     {
       "obra": "novelas",
@@ -11989,7 +12541,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 368,
+      "palabras_json": 346,
+      "cobertura_palabras": 94.02
     },
     {
       "obra": "novelas",
@@ -12001,7 +12556,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 46,
-      "fragmentos_latinos": 46
+      "fragmentos_latinos": 46,
+      "palabras_fuente": 9501,
+      "palabras_json": 9481,
+      "cobertura_palabras": 99.79
     },
     {
       "obra": "novelas",
@@ -12013,7 +12571,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 1374,
+      "palabras_json": 1317,
+      "cobertura_palabras": 95.85
     },
     {
       "obra": "novelas",
@@ -12038,7 +12599,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 295,
+      "palabras_json": 271,
+      "cobertura_palabras": 91.86
     },
     {
       "obra": "novelas",
@@ -12050,7 +12614,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 787,
+      "palabras_json": 779,
+      "cobertura_palabras": 98.98
     },
     {
       "obra": "novelas",
@@ -12062,7 +12629,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 1001,
+      "palabras_json": 889,
+      "cobertura_palabras": 88.81
     },
     {
       "obra": "novelas",
@@ -12074,7 +12644,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 26,
-      "fragmentos_latinos": 26
+      "fragmentos_latinos": 26,
+      "palabras_fuente": 3429,
+      "palabras_json": 3421,
+      "cobertura_palabras": 99.77
     },
     {
       "obra": "novelas",
@@ -12086,7 +12659,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 6,
-      "fragmentos_latinos": 6
+      "fragmentos_latinos": 6,
+      "palabras_fuente": 1068,
+      "palabras_json": 1060,
+      "cobertura_palabras": 99.25
     },
     {
       "obra": "novelas",
@@ -12098,7 +12674,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 11,
-      "fragmentos_latinos": 11
+      "fragmentos_latinos": 11,
+      "palabras_fuente": 1176,
+      "palabras_json": 1168,
+      "cobertura_palabras": 99.32
     },
     {
       "obra": "novelas",
@@ -12110,7 +12689,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 17,
-      "fragmentos_latinos": 17
+      "fragmentos_latinos": 17,
+      "palabras_fuente": 2731,
+      "palabras_json": 2714,
+      "cobertura_palabras": 99.38
     },
     {
       "obra": "novelas",
@@ -12122,7 +12704,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 289,
+      "palabras_json": 265,
+      "cobertura_palabras": 91.7
     },
     {
       "obra": "novelas",
@@ -12134,7 +12719,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 8,
-      "fragmentos_latinos": 8
+      "fragmentos_latinos": 8,
+      "palabras_fuente": 2844,
+      "palabras_json": 2836,
+      "cobertura_palabras": 99.72
     },
     {
       "obra": "novelas",
@@ -12185,7 +12773,10 @@
         "134.epilogus"
       ],
       "alineados": 14,
-      "fragmentos_latinos": 14
+      "fragmentos_latinos": 14,
+      "palabras_fuente": 4056,
+      "palabras_json": 3993,
+      "cobertura_palabras": 98.45
     },
     {
       "obra": "novelas",
@@ -12197,7 +12788,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 489,
+      "palabras_json": 481,
+      "cobertura_palabras": 98.36
     },
     {
       "obra": "novelas",
@@ -12209,7 +12803,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 151,
+      "palabras_json": 139,
+      "cobertura_palabras": 92.05
     },
     {
       "obra": "novelas",
@@ -12221,7 +12818,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 311,
+      "palabras_json": 294,
+      "cobertura_palabras": 94.53
     },
     {
       "obra": "novelas",
@@ -12233,7 +12833,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 708,
+      "palabras_json": 700,
+      "cobertura_palabras": 98.87
     },
     {
       "obra": "novelas",
@@ -12245,7 +12848,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 635,
+      "palabras_json": 627,
+      "cobertura_palabras": 98.74
     },
     {
       "obra": "novelas",
@@ -12257,7 +12863,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 871,
+      "palabras_json": 863,
+      "cobertura_palabras": 99.08
     },
     {
       "obra": "novelas",
@@ -12281,7 +12890,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 688,
+      "palabras_json": 660,
+      "cobertura_palabras": 95.93
     },
     {
       "obra": "novelas",
@@ -12293,7 +12905,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 907,
+      "palabras_json": 899,
+      "cobertura_palabras": 99.12
     },
     {
       "obra": "novelas",
@@ -12320,7 +12935,10 @@
         "145.epilogus"
       ],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 740,
+      "palabras_json": 704,
+      "cobertura_palabras": 95.14
     },
     {
       "obra": "novelas",
@@ -12351,7 +12969,10 @@
         "146.epilogus"
       ],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 1040,
+      "palabras_json": 984,
+      "cobertura_palabras": 94.62
     },
     {
       "obra": "novelas",
@@ -12380,7 +13001,10 @@
         "147.epilogus"
       ],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 950,
+      "palabras_json": 927,
+      "cobertura_palabras": 97.58
     },
     {
       "obra": "novelas",
@@ -12392,7 +13016,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 744,
+      "palabras_json": 736,
+      "cobertura_palabras": 98.92
     },
     {
       "obra": "novelas",
@@ -12404,7 +13031,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 5,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1112,
+      "palabras_json": 1025,
+      "cobertura_palabras": 92.18
     },
     {
       "obra": "novelas",
@@ -12418,7 +13048,10 @@
       ],
       "solo_en": [],
       "alineados": 0,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 133,
+      "palabras_json": 125,
+      "cobertura_palabras": 93.98
     },
     {
       "obra": "novelas",
@@ -12430,7 +13063,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 320,
+      "palabras_json": 286,
+      "cobertura_palabras": 89.38
     },
     {
       "obra": "novelas",
@@ -12442,7 +13078,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 304,
+      "palabras_json": 264,
+      "cobertura_palabras": 86.84
     },
     {
       "obra": "novelas",
@@ -12454,7 +13093,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 433,
+      "palabras_json": 425,
+      "cobertura_palabras": 98.15
     },
     {
       "obra": "novelas",
@@ -12466,7 +13108,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 573,
+      "palabras_json": 565,
+      "cobertura_palabras": 98.6
     },
     {
       "obra": "novelas",
@@ -12491,7 +13136,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 894,
+      "palabras_json": 473,
+      "cobertura_palabras": 52.91
     },
     {
       "obra": "novelas",
@@ -12503,7 +13151,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 292,
+      "palabras_json": 284,
+      "cobertura_palabras": 97.26
     },
     {
       "obra": "novelas",
@@ -12515,7 +13166,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 388,
+      "palabras_json": 380,
+      "cobertura_palabras": 97.94
     },
     {
       "obra": "novelas",
@@ -12527,7 +13181,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 621,
+      "palabras_json": 599,
+      "cobertura_palabras": 96.46
     },
     {
       "obra": "novelas",
@@ -12558,7 +13215,10 @@
         "159.epilogus"
       ],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 2397,
+      "palabras_json": 2389,
+      "cobertura_palabras": 99.67
     },
     {
       "obra": "novelas",
@@ -12570,7 +13230,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 2,
-      "fragmentos_latinos": 2
+      "fragmentos_latinos": 2,
+      "palabras_fuente": 481,
+      "palabras_json": 473,
+      "cobertura_palabras": 98.34
     },
     {
       "obra": "novelas",
@@ -12582,7 +13245,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 4
+      "fragmentos_latinos": 4,
+      "palabras_fuente": 817,
+      "palabras_json": 809,
+      "cobertura_palabras": 99.02
     },
     {
       "obra": "novelas",
@@ -12611,7 +13277,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 4,
-      "fragmentos_latinos": 5
+      "fragmentos_latinos": 5,
+      "palabras_fuente": 1275,
+      "palabras_json": 1217,
+      "cobertura_palabras": 95.45
     },
     {
       "obra": "novelas",
@@ -12623,7 +13292,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 3,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 593,
+      "palabras_json": 585,
+      "cobertura_palabras": 98.65
     },
     {
       "obra": "novelas",
@@ -12635,7 +13307,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 80,
+      "palabras_json": 55,
+      "cobertura_palabras": 68.75
     },
     {
       "obra": "novelas",
@@ -12649,7 +13324,10 @@
       ],
       "solo_en": [],
       "alineados": 0,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 378,
+      "palabras_json": 355,
+      "cobertura_palabras": 93.92
     },
     {
       "obra": "novelas",
@@ -12663,7 +13341,10 @@
       ],
       "solo_en": [],
       "alineados": 0,
-      "fragmentos_latinos": 3
+      "fragmentos_latinos": 3,
+      "palabras_fuente": 175,
+      "palabras_json": 156,
+      "cobertura_palabras": 89.14
     },
     {
       "obra": "novelas",
@@ -12675,7 +13356,10 @@
       "bloque_sin_secciones": [],
       "solo_en": [],
       "alineados": 1,
-      "fragmentos_latinos": 1
+      "fragmentos_latinos": 1,
+      "palabras_fuente": 227,
+      "palabras_json": 204,
+      "cobertura_palabras": 89.87
     }
   ],
   "errores": []
