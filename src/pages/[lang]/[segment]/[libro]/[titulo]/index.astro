@@ -129,80 +129,86 @@ const notice = lang !== textLang;
       titulo={title.id}
       titulos={menuTitles}
     />
-    <main id="main-content" class="min-w-0 bg-white p-4 rounded-md md:p-6">
-      <Breadcrumbs
-        items={[
-          { label: workLabels[lang][obra], href: workPath(lang, obra) },
-          {
-            label: bookName(libro, lang, obra),
-            href: workPath(lang, obra, libro),
-          },
-          { label: title.rubrica },
-        ]}
-      />
-      <h1 class="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-        {title.rubrica}
-      </h1>
-      {notice && (
-        <p
-          role="note"
-          class="mb-6 rounded-md bg-zinc-100 p-3 text-sm"
-          data-translation-notice
-        >
-          {ui.labels[lang].translation}
-        </p>
-      )}
-      <article lang={notice ? "la" : undefined} class="corpus-text">
-        {title.bloque && (
-          <section class="corpus-block">
-            <p role="note" class="corpus-notice">
-              {ui.labels[lang].scottUndivided}
-            </p>
-            {title.parrafos?.map((p: string) => (
-              <p>{p}</p>
-            ))}
-          </section>
-        )}
-        {title.fragmentos.map((f: any) => (
-          <CorpusFragment
-            f={f}
-            lang={lang}
-            obra={obra}
-            libro={libro}
-            titulo={Astro.params.titulo}
-          />
-        ))}
-        <CitationStatus lang={lang} />
-      </article>
-      <nav class="mt-8 flex justify-between text-sm">
-        {previous ? (
-          <a href={previous.href}>
-            ← {ui.labels[lang].previous}: {previous.rubrica}
-          </a>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <a href={next.href}>
-            {ui.labels[lang].next}: {next.rubrica} →
-          </a>
-        )}
-      </nav>
-      <p class="mt-8 text-xs text-zinc-500">
-        {data.fuente.edicion} · <a href={data.fuente.url}>{data.fuente.url}</a>
-        {data.fuente.nota && <> · {data.fuente.nota}</>}
-      </p>
-      {lang === "en" &&
-        title.fragmentos.some((f: any) => f.notTranslated) &&
-        latinSource && (
-          <p class="mt-2 text-xs text-zinc-500">
-            {latinSource.edicion} ·{" "}
-            <a href={latinSource.url}>{latinSource.url}</a>
+    <main
+      id="main-content"
+      class="reading-card min-w-0 bg-white p-4 rounded-md md:p-6"
+    >
+      <div class="reading-content">
+        <Breadcrumbs
+          items={[
+            { label: workLabels[lang][obra], href: workPath(lang, obra) },
+            {
+              label: bookName(libro, lang, obra),
+              href: workPath(lang, obra, libro),
+            },
+            { label: title.rubrica },
+          ]}
+        />
+        <h1 class="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
+          {title.rubrica}
+        </h1>
+        {notice && (
+          <p
+            role="note"
+            class="mb-6 rounded-md bg-zinc-100 p-3 text-sm"
+            data-translation-notice
+          >
+            {ui.labels[lang].translation}
           </p>
         )}
-      {lang === "en" && (
-        <p class="mt-2 text-xs text-zinc-500">{ui.labels.en.scottCaution}</p>
-      )}
+        <article lang={notice ? "la" : undefined} class="corpus-text">
+          {title.bloque && (
+            <section class="corpus-block">
+              <p role="note" class="corpus-notice">
+                {ui.labels[lang].scottUndivided}
+              </p>
+              {title.parrafos?.map((p: string) => (
+                <p>{p}</p>
+              ))}
+            </section>
+          )}
+          {title.fragmentos.map((f: any) => (
+            <CorpusFragment
+              f={f}
+              lang={lang}
+              obra={obra}
+              libro={libro}
+              titulo={Astro.params.titulo}
+            />
+          ))}
+          <CitationStatus lang={lang} />
+        </article>
+        <nav class="mt-8 flex justify-between text-sm">
+          {previous ? (
+            <a href={previous.href}>
+              ← {ui.labels[lang].previous}: {previous.rubrica}
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a href={next.href}>
+              {ui.labels[lang].next}: {next.rubrica} →
+            </a>
+          )}
+        </nav>
+        <p class="mt-8 text-xs text-zinc-500">
+          {data.fuente.edicion} ·{" "}
+          <a href={data.fuente.url}>{data.fuente.url}</a>
+          {data.fuente.nota && <> · {data.fuente.nota}</>}
+        </p>
+        {lang === "en" &&
+          title.fragmentos.some((f: any) => f.notTranslated) &&
+          latinSource && (
+            <p class="mt-2 text-xs text-zinc-500">
+              {latinSource.edicion} ·{" "}
+              <a href={latinSource.url}>{latinSource.url}</a>
+            </p>
+          )}
+        {lang === "en" && (
+          <p class="mt-2 text-xs text-zinc-500">{ui.labels.en.scottCaution}</p>
+        )}
+      </div>
     </main>
   </div>
 </BaseLayout>
